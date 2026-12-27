@@ -1,0 +1,1463 @@
+{
+ "dragons": [
+  {
+   "id": 1000,
+   "name": "Nature Dragon",
+   "elements": [
+    "p"
+   ],
+   "rarity": 1,
+   "letter": "C",
+   "hatch": 60,
+   "breed": 60,
+   "xp": 1000,
+   "cost": {
+    "g": 500
+   },
+   "life": 8000,
+   "attack": 3200,
+   "breedable": true
+  },
+  {
+   "id": 1011,
+   "name": "Terra Dragon",
+   "elements": [
+    "e"
+   ],
+   "rarity": 2,
+   "letter": "C",
+   "hatch": 45,
+   "breed": 45,
+   "xp": 50,
+   "cost": {
+    "g": 100
+   },
+   "life": 8000,
+   "attack": 3200,
+   "breedable": true
+  },
+  {
+   "id": 1012,
+   "name": "Flaming Rock Dragon",
+   "elements": [
+    "e",
+    "f"
+   ],
+   "rarity": 2,
+   "letter": "C",
+   "hatch": 45,
+   "breed": 45,
+   "xp": 50,
+   "cost": {
+    "c": 25
+   },
+   "life": 9000,
+   "attack": 3600,
+   "breedable": true
+  },
+  {
+   "id": 1026,
+   "name": "Ice Dragon",
+   "elements": [
+    "i"
+   ],
+   "rarity": 2,
+   "letter": "C",
+   "hatch": 2700,
+   "breed": 1620,
+   "xp": 5000,
+   "cost": {
+    "g": 15000
+   },
+   "life": 8000,
+   "attack": 3200,
+   "breedable": true
+  },
+  {
+   "id": 1031,
+   "name": "Electric Dragon",
+   "elements": [
+    "el"
+   ],
+   "rarity": 2,
+   "letter": "C",
+   "hatch": 90,
+   "breed": 90,
+   "xp": 5000,
+   "cost": {
+    "g": 4500
+   },
+   "life": 8000,
+   "attack": 3200,
+   "breedable": true
+  },
+  {
+   "id": 1039,
+   "name": "Metal Dragon",
+   "elements": [
+    "m"
+   ],
+   "rarity": 2,
+   "letter": "C",
+   "hatch": 2340,
+   "breed": 1260,
+   "xp": 10000,
+   "cost": {
+    "g": 60000
+   },
+   "life": 8000,
+   "attack": 3200,
+   "breedable": true
+  },
+  {
+   "id": 1045,
+   "name": "Volcano Dragon",
+   "elements": [
+    "f",
+    "e"
+   ],
+   "rarity": 3,
+   "letter": "C",
+   "hatch": 45,
+   "breed": 45,
+   "xp": 250,
+   "cost": {
+    "c": 30
+   },
+   "life": 10000,
+   "attack": 4000,
+   "breedable": true
+  },
+  {
+   "id": 1813,
+   "name": "Headstrong Dragon",
+   "elements": [
+    "wr",
+    "m"
+   ],
+   "rarity": 3,
+   "letter": "R",
+   "hatch": 3060,
+   "breed": 2160,
+   "xp": 120000,
+   "cost": {
+    "c": 2000
+   },
+   "life": 10000,
+   "attack": 4000,
+   "breedable": true
+  },
+  {
+   "id": 1820,
+   "name": "Power Dragon",
+   "elements": [
+    "f",
+    "w"
+   ],
+   "rarity": 3,
+   "letter": "V",
+   "hatch": 4320,
+   "breed": 3240,
+   "xp": 180000,
+   "cost": {
+    "c": 2500
+   },
+   "life": 12000,
+   "attack": 4800,
+   "breedable": true
+  },
+  {
+   "id": 1839,
+   "name": "Modern Dragon",
+   "elements": [
+    "m",
+    "el",
+    "li"
+   ],
+   "rarity": 3,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": false
+  },
+  {
+   "id": 1846,
+   "name": "Engineer Dragon",
+   "elements": [
+    "m",
+    "el"
+   ],
+   "rarity": 2,
+   "letter": "R",
+   "hatch": 3060,
+   "breed": 2160,
+   "xp": 120000,
+   "cost": {
+    "c": 2000
+   },
+   "life": 10000,
+   "attack": 4000,
+   "breedable": true
+  },
+  {
+   "id": 1867,
+   "name": "Darksteel Dragon",
+   "elements": [
+    "l",
+    "d",
+    "m",
+    "pr"
+   ],
+   "rarity": 3,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 1872,
+   "name": "Skeleton Dragon",
+   "elements": [
+    "m",
+    "d",
+    "e"
+   ],
+   "rarity": 3,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": true
+  },
+  {
+   "id": 1884,
+   "name": "Bjorn Dragon",
+   "elements": [
+    "e",
+    "p"
+   ],
+   "rarity": 2,
+   "letter": "R",
+   "hatch": 1620,
+   "breed": 1620,
+   "xp": 60000,
+   "cost": {
+    "c": 1500
+   },
+   "life": 9000,
+   "attack": 3600,
+   "breedable": false
+  },
+  {
+   "id": 1885,
+   "name": "Katsumoto Dragon",
+   "elements": [
+    "f",
+    "w"
+   ],
+   "rarity": 2,
+   "letter": "R",
+   "hatch": 1620,
+   "breed": 1620,
+   "xp": 60000,
+   "cost": {
+    "c": 1500
+   },
+   "life": 10000,
+   "attack": 4000,
+   "breedable": false
+  },
+  {
+   "id": 2001,
+   "name": "Defense-T Dragon",
+   "elements": [
+    "e",
+    "el",
+    "d"
+   ],
+   "rarity": 1,
+   "letter": "V",
+   "hatch": 4320,
+   "breed": 3240,
+   "xp": 180000,
+   "cost": {
+    "c": 2500
+   },
+   "life": 12000,
+   "attack": 4800,
+   "breedable": false
+  },
+  {
+   "id": 2002,
+   "name": "Side-T Dragon",
+   "elements": [
+    "e",
+    "w",
+    "pu"
+   ],
+   "rarity": 1,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": false
+  },
+  {
+   "id": 2004,
+   "name": "Goalie-T Dragon",
+   "elements": [
+    "e",
+    "pu",
+    "m",
+    "i"
+   ],
+   "rarity": 2,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": true
+  },
+  {
+   "id": 2093,
+   "name": "Unbreakable Dragon",
+   "elements": [
+    "l",
+    "pu",
+    "m",
+    "e"
+   ],
+   "rarity": 3,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2095,
+   "name": "Cherimoya Dragon",
+   "elements": [
+    "pu",
+    "p",
+    "el",
+    "e"
+   ],
+   "rarity": 2,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": false
+  },
+  {
+   "id": 2102,
+   "name": "Grapple Dragon",
+   "elements": [
+    "wr",
+    "pr",
+    "f"
+   ],
+   "rarity": 2,
+   "letter": "E",
+   "hatch": 4320,
+   "breed": 3240,
+   "xp": 180000,
+   "cost": {
+    "c": 2500
+   },
+   "life": 12000,
+   "attack": 4800,
+   "breedable": true
+  },
+  {
+   "id": 2103,
+   "name": "Brawl Dragon",
+   "elements": [
+    "pu",
+    "m",
+    "f",
+    "w"
+   ],
+   "rarity": 2,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": true
+  },
+  {
+   "id": 2104,
+   "name": "Contender Dragon",
+   "elements": [
+    "li",
+    "l",
+    "el",
+    "wr"
+   ],
+   "rarity": 3,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2106,
+   "name": "Jack-o'-Lantern Dragon",
+   "elements": [
+    "w",
+    "d",
+    "p",
+    "f"
+   ],
+   "rarity": 1,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": false
+  },
+  {
+   "id": 2108,
+   "name": "Usurper Dragon",
+   "elements": [
+    "l",
+    "el",
+    "wr",
+    "m"
+   ],
+   "rarity": 3,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2112,
+   "name": "Bunny Thrower Dragon",
+   "elements": [
+    "wr",
+    "w",
+    "p",
+    "m"
+   ],
+   "rarity": 2,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": true
+  },
+  {
+   "id": 2114,
+   "name": "Dimensional Dragon",
+   "elements": [
+    "i",
+    "d",
+    "e"
+   ],
+   "rarity": 1,
+   "letter": "V",
+   "hatch": 4320,
+   "breed": 3240,
+   "xp": 180000,
+   "cost": {
+    "c": 2500
+   },
+   "life": 12000,
+   "attack": 4800,
+   "breedable": true
+  },
+  {
+   "id": 2118,
+   "name": "Blacksmith Dragon",
+   "elements": [
+    "f",
+    "e",
+    "l",
+    "wr"
+   ],
+   "rarity": 3,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": true
+  },
+  {
+   "id": 2121,
+   "name": "Init Dragon",
+   "elements": [
+    "pr",
+    "f",
+    "m",
+    "wr"
+   ],
+   "rarity": 2,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2126,
+   "name": "Feral Dragon",
+   "elements": [
+    "l",
+    "wr",
+    "i",
+    "e"
+   ],
+   "rarity": 3,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2127,
+   "name": "Icenodon Dragon",
+   "elements": [
+    "i",
+    "li",
+    "pu",
+    "pr"
+   ],
+   "rarity": 2,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2131,
+   "name": "Cake Dragon",
+   "elements": [
+    "e",
+    "li",
+    "pu"
+   ],
+   "rarity": 2,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": true
+  },
+  {
+   "id": 2132,
+   "name": "Sweetest Dragon",
+   "elements": [
+    "d",
+    "e",
+    "li",
+    "pu"
+   ],
+   "rarity": 2,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2134,
+   "name": "Outlaw Dragon",
+   "elements": [
+    "l",
+    "m",
+    "d",
+    "el"
+   ],
+   "rarity": 3,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2148,
+   "name": "Uppercut Dragon",
+   "elements": [
+    "m",
+    "w",
+    "el",
+    "p"
+   ],
+   "rarity": 1,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": true
+  },
+  {
+   "id": 2156,
+   "name": "Catacombs Dragon",
+   "elements": [
+    "d",
+    "e",
+    "pr"
+   ],
+   "rarity": 2,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": true
+  },
+  {
+   "id": 2157,
+   "name": "Chariot Dragon",
+   "elements": [
+    "p",
+    "m",
+    "e",
+    "pr"
+   ],
+   "rarity": 1,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": false
+  },
+  {
+   "id": 2158,
+   "name": "Horai Dragon",
+   "elements": [
+    "l",
+    "f",
+    "i",
+    "p"
+   ],
+   "rarity": 3,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": true
+  },
+  {
+   "id": 2160,
+   "name": "Zephyrus Dragon",
+   "elements": [
+    "pu",
+    "p",
+    "el",
+    "e"
+   ],
+   "rarity": 2,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": false
+  },
+  {
+   "id": 2163,
+   "name": "Boreas Dragon",
+   "elements": [
+    "l",
+    "i",
+    "d",
+    "w"
+   ],
+   "rarity": 3,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2164,
+   "name": "Black Fire Dragon",
+   "elements": [
+    "d",
+    "f",
+    "pu",
+    "m"
+   ],
+   "rarity": 2,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2169,
+   "name": "Heartbroken Dragon",
+   "elements": [
+    "m",
+    "pu",
+    "i",
+    "d"
+   ],
+   "rarity": 2,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": false
+  },
+  {
+   "id": 2171,
+   "name": "High Winter Dragon",
+   "elements": [
+    "i",
+    "li",
+    "pu",
+    "pr"
+   ],
+   "rarity": 2,
+   "letter": "H",
+   "hatch": 10800,
+   "breed": 8640,
+   "xp": 999999,
+   "cost": {
+    "c": 6000
+   },
+   "life": 24000,
+   "attack": 9000,
+   "breedable": false
+  },
+  {
+   "id": 2174,
+   "name": "Firecracker Dragon",
+   "elements": [
+    "f",
+    "li",
+    "pu"
+   ],
+   "rarity": 1,
+   "letter": "V",
+   "hatch": 4320,
+   "breed": 3240,
+   "xp": 180000,
+   "cost": {
+    "c": 2500
+   },
+   "life": 12000,
+   "attack": 4800,
+   "breedable": true
+  },
+  {
+   "id": 2175,
+   "name": "Uller Dragon",
+   "elements": [
+    "i",
+    "l",
+    "w",
+    "wr"
+   ],
+   "rarity": 3,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2176,
+   "name": "Winter Sun Dragon",
+   "elements": [
+    "li",
+    "pr",
+    "i",
+    "m"
+   ],
+   "rarity": 2,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": false
+  },
+  {
+   "id": 2181,
+   "name": "Root Dragon",
+   "elements": [
+    "l",
+    "p",
+    "e",
+    "w"
+   ],
+   "rarity": 3,
+   "letter": "L",
+   "hatch": 8640,
+   "breed": 6480,
+   "xp": 500000,
+   "cost": {
+    "c": 4500
+   },
+   "life": 15000,
+   "attack": 6000,
+   "breedable": true
+  },
+  {
+   "id": 2182,
+   "name": "Brave Dragon",
+   "elements": [
+    "i",
+    "m",
+    "wr",
+    "li"
+   ],
+   "rarity": 2,
+   "letter": "E",
+   "hatch": 6480,
+   "breed": 5760,
+   "xp": 240000,
+   "cost": {
+    "c": 3000
+   },
+   "life": 14000,
+   "attack": 5600,
+   "breedable": false
+  }
+ ],
+ "habitats": [
+  {
+   "id": 24,
+   "name": "Nature Habitat level 1",
+   "element": "plant",
+   "w": 4,
+   "h": 4,
+   "build": 180,
+   "cost": {
+    "g": 750
+   },
+   "img": "0024_habitat_plant_1",
+   "art": null,
+   "key": "0024_habitat_plant_c_1"
+  },
+  {
+   "id": 25,
+   "name": "Nature Habitat level 2",
+   "element": "plant",
+   "w": 6,
+   "h": 6,
+   "build": 360,
+   "cost": {
+    "g": 125000
+   },
+   "img": "0025_habitat_plant_2",
+   "art": null,
+   "key": "0025_habitat_plant_d_2"
+  },
+  {
+   "id": 32,
+   "name": "Ice Habitat level 1",
+   "element": "ice",
+   "w": 4,
+   "h": 4,
+   "build": 180,
+   "cost": {
+    "g": 15000
+   },
+   "img": "0032_habitat_ice_1",
+   "art": null,
+   "key": "0032_habitat_ice_d_1"
+  },
+  {
+   "id": 33,
+   "name": "Ice Habitat level 2",
+   "element": "ice",
+   "w": 6,
+   "h": 6,
+   "build": 2160,
+   "cost": {
+    "g": 1000000
+   },
+   "img": "0033_habitat_ice_2",
+   "art": null,
+   "key": "0033_habitat_ice_c_2"
+  },
+  {
+   "id": 34,
+   "name": "Electric Habitat level 1",
+   "element": "electric",
+   "w": 4,
+   "h": 4,
+   "build": 360,
+   "cost": {
+    "g": 3500
+   },
+   "img": "0034_habitat_electric_a_1",
+   "art": null,
+   "key": "0034_habitat_electric_d_1"
+  },
+  {
+   "id": 35,
+   "name": "Electric Habitat level 2",
+   "element": "electric",
+   "w": 6,
+   "h": 6,
+   "build": 1440,
+   "cost": {
+    "g": 250000
+   },
+   "img": "0035_habitat_electric_b_2",
+   "art": null,
+   "key": "0035_habitat_electric_d_2"
+  },
+  {
+   "id": 36,
+   "name": "Metal Habitat level 1",
+   "element": "metal",
+   "w": 4,
+   "h": 4,
+   "build": 180,
+   "cost": {
+    "g": 60000
+   },
+   "img": "0036_habitat_metal_1",
+   "art": null,
+   "key": "0036_habitat_metal_c_1"
+  },
+  {
+   "id": 37,
+   "name": "Metal Habitat level 2",
+   "element": "metal",
+   "w": 6,
+   "h": 6,
+   "build": 3240,
+   "cost": {
+    "g": 2000000
+   },
+   "img": "0037_habitat_metal_2",
+   "art": null,
+   "key": "0037_habitat_metal_c_2"
+  },
+  {
+   "id": 38,
+   "name": "Dark Habitat level 1",
+   "element": "dark",
+   "w": 4,
+   "h": 4,
+   "build": 360,
+   "cost": {
+    "g": 120000
+   },
+   "img": "0038_habitat_dark_1",
+   "art": null,
+   "key": "0038_habitat_dark_c_1"
+  },
+  {
+   "id": 40,
+   "name": "Legend Habitat level 1",
+   "element": "legend",
+   "w": 6,
+   "h": 6,
+   "build": 1440,
+   "cost": {
+    "g": 3000000
+   },
+   "img": "0040_habitat_legend_c",
+   "art": null,
+   "key": "0040_habitat_legend_f"
+  },
+  {
+   "id": 134,
+   "name": "Egyptian Habitat",
+   "element": "electric",
+   "w": 6,
+   "h": 6,
+   "build": 360,
+   "cost": {
+    "g": 250000
+   },
+   "img": "0134_habitat_egypt",
+   "art": null,
+   "key": "0134_habitat_egypt_c"
+  },
+  {
+   "id": 139,
+   "name": "Dungeon Habitat",
+   "element": "dark",
+   "w": 6,
+   "h": 6,
+   "build": 4320,
+   "cost": {
+    "g": 250000
+   },
+   "img": "0139_dungeon_habitat_c",
+   "art": null,
+   "key": "0139_dungeon_habitat_d"
+  },
+  {
+   "id": 140,
+   "name": "Light Habitat level 1",
+   "element": "light",
+   "w": 4,
+   "h": 4,
+   "build": 720,
+   "cost": {
+    "g": 450000
+   },
+   "img": "0140_habitat_light_1",
+   "art": null,
+   "key": "0140_habitat_light_d_1"
+  },
+  {
+   "id": 141,
+   "name": "Light Habitat level 2",
+   "element": "light",
+   "w": 6,
+   "h": 6,
+   "build": 5040,
+   "cost": {
+    "g": 24000000
+   },
+   "img": "0141_habitat_light_2",
+   "art": null,
+   "key": "0141_habitat_light_c_2"
+  },
+  {
+   "id": 143,
+   "name": "War Habitat level 2",
+   "element": "war",
+   "w": 6,
+   "h": 6,
+   "build": 5040,
+   "cost": {
+    "g": 30000000
+   },
+   "img": "0143_habitat_war_2",
+   "art": null,
+   "key": "0143_habitat_war_c_2"
+  },
+  {
+   "id": 144,
+   "name": "Ancient Habitat",
+   "element": "earth",
+   "w": 4,
+   "h": 4,
+   "build": 4320,
+   "cost": {
+    "g": 2000000
+   },
+   "img": "0144_habitat_ancient_1",
+   "art": null,
+   "key": "0144_habitat_ancient_c_1"
+  },
+  {
+   "id": 145,
+   "name": "Big Ancient Habitat",
+   "element": "earth",
+   "w": 6,
+   "h": 6,
+   "build": 8640,
+   "cost": {
+    "g": 12000000
+   },
+   "img": "0145_habitat_ancient_2",
+   "art": null,
+   "key": "0145_habitat_ancient_c_2"
+  },
+  {
+   "id": 150,
+   "name": "Olympus Habitat",
+   "element": "sea",
+   "w": 6,
+   "h": 6,
+   "build": 360,
+   "cost": {
+    "g": 250000
+   },
+   "img": "0150_habitat_olympus",
+   "art": null,
+   "key": "0150_habitat_olympus_b"
+  },
+  {
+   "id": 164,
+   "name": "Aztec Habitat",
+   "element": "plant",
+   "w": 6,
+   "h": 6,
+   "build": 6480,
+   "cost": {
+    "g": 30000000
+   },
+   "img": "0164_habitat_aztec",
+   "art": null,
+   "key": "0164_habitat_aztec_b"
+  }
+ ],
+ "crops": [
+  {
+   "id": 1,
+   "seconds": 45,
+   "secondsRaw": 30,
+   "price": {
+    "g": 50
+   },
+   "value": 5,
+   "xp": 25
+  },
+  {
+   "id": 2,
+   "seconds": 45,
+   "secondsRaw": 300,
+   "price": {
+    "g": 250
+   },
+   "value": 25,
+   "xp": 250
+  },
+  {
+   "id": 3,
+   "seconds": 90,
+   "secondsRaw": 1800,
+   "price": {
+    "g": 1000
+   },
+   "value": 75,
+   "xp": 1000
+  },
+  {
+   "id": 4,
+   "seconds": 360,
+   "secondsRaw": 7200,
+   "price": {
+    "g": 5000
+   },
+   "value": 200,
+   "xp": 5000
+  },
+  {
+   "id": 5,
+   "seconds": 1080,
+   "secondsRaw": 21600,
+   "price": {
+    "g": 15000
+   },
+   "value": 500,
+   "xp": 15000
+  },
+  {
+   "id": 6,
+   "seconds": 540,
+   "secondsRaw": 10800,
+   "price": {
+    "g": 150000
+   },
+   "value": 2250,
+   "xp": 18750
+  },
+  {
+   "id": 7,
+   "seconds": 1620,
+   "secondsRaw": 32400,
+   "price": {
+    "g": 1000000
+   },
+   "value": 10000,
+   "xp": 100000
+  },
+  {
+   "id": 8,
+   "seconds": 2160,
+   "secondsRaw": 43200,
+   "price": {
+    "g": 3000000
+   },
+   "value": 25000,
+   "xp": 150000
+  },
+  {
+   "id": 9,
+   "seconds": 4320,
+   "secondsRaw": 86400,
+   "price": {
+    "g": 20000000
+   },
+   "value": 150000,
+   "xp": 1250000
+  },
+  {
+   "id": 10,
+   "seconds": 45,
+   "secondsRaw": 30,
+   "price": {
+    "g": 50
+   },
+   "value": 6,
+   "xp": 25
+  },
+  {
+   "id": 11,
+   "seconds": 45,
+   "secondsRaw": 300,
+   "price": {
+    "g": 250
+   },
+   "value": 30,
+   "xp": 250
+  },
+  {
+   "id": 12,
+   "seconds": 90,
+   "secondsRaw": 1800,
+   "price": {
+    "g": 1000
+   },
+   "value": 85,
+   "xp": 1000
+  },
+  {
+   "id": 13,
+   "seconds": 360,
+   "secondsRaw": 7200,
+   "price": {
+    "g": 5000
+   },
+   "value": 220,
+   "xp": 5000
+  },
+  {
+   "id": 14,
+   "seconds": 1080,
+   "secondsRaw": 21600,
+   "price": {
+    "g": 15000
+   },
+   "value": 550,
+   "xp": 15000
+  },
+  {
+   "id": 15,
+   "seconds": 540,
+   "secondsRaw": 10800,
+   "price": {
+    "g": 150000
+   },
+   "value": 2475,
+   "xp": 18750
+  },
+  {
+   "id": 16,
+   "seconds": 1620,
+   "secondsRaw": 32400,
+   "price": {
+    "g": 1000000
+   },
+   "value": 11000,
+   "xp": 100000
+  },
+  {
+   "id": 17,
+   "seconds": 2160,
+   "secondsRaw": 43200,
+   "price": {
+    "g": 3000000
+   },
+   "value": 27500,
+   "xp": 150000
+  },
+  {
+   "id": 18,
+   "seconds": 4320,
+   "secondsRaw": 86400,
+   "price": {
+    "g": 20000000
+   },
+   "value": 165000,
+   "xp": 1250000
+  }
+ ],
+ "elements": {
+  "p": "plant",
+  "e": "earth",
+  "f": "flame",
+  "w": "sea",
+  "i": "ice",
+  "el": "electric",
+  "m": "metal",
+  "d": "dark",
+  "l": "legend",
+  "pu": "pure",
+  "wr": "war",
+  "li": "light",
+  "pr": "primal"
+ },
+ "meta": {
+  "source": "game_config 2026-10-22",
+  "scale": 20,
+  "minSeconds": 45,
+  "counts": {
+   "dragons": 542,
+   "habitats": 513,
+   "buildings": 33,
+   "crops": 18,
+   "breeding": 231
+  },
+  "stripped": [
+   "gems",
+   "speedups",
+   "battle_pass",
+   "events",
+   "alliances",
+   "news",
+   "tournaments",
+   "islands",
+   "deity",
+   "heroic_races"
+  ]
+ }
+}

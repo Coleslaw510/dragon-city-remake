@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-store">
+<link rel="stylesheet" href="anim.css">
+<title>Dragon City — Island</title>
+<style>
+:root{
+  --cream:#fffdf3;--cream2:#f8ecd6;--cream3:#f2e2c2;
+  --gold:#f0b429;--gold2:#ffd968;--gold3:#d99a22;
+  --brown:#6d4f22;--brown2:#9b7b47;--line:#eccf95;
+  --st:0px;--sr:0px;--sb:0px;--sl:0px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--brown);
+  font:600 15px/1.3 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;user-select:none;
+  -webkit-user-select:none}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:manipulation;
+  background:linear-gradient(#8ecbe9 0%,#b7e0f4 38%,#dceef9 70%,#eef6fb 100%)}
+#stage::before{content:'';position:absolute;left:-10%;top:6%;width:70%;height:26%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));
+  filter:blur(2px)}
+#stage::after{content:'';position:absolute;right:-14%;top:22%;width:64%;height:22%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0));filter:blur(3px)}
+#world{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;will-change:transform}
+#isle,#rim{display:none}
+#isleImg{position:absolute;left:68px;top:110px;width:2150px;pointer-events:none;z-index:0;
+  filter:drop-shadow(0 26px 44px rgba(40,90,120,.35))}
+.prop{position:absolute;left:0;top:0;transform-origin:0 0}
+.hab{position:absolute;left:0;top:0;cursor:pointer}
+.hab img{position:absolute;left:0;top:0;transform:translate(-50%,-100%);
+  filter:drop-shadow(0 12px 14px rgba(30,70,50,.45));pointer-events:none}
+.hab .sh{position:absolute;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.32),transparent);pointer-events:none}
+.hab .plate{position:absolute;transform:translate(-50%,-50%);pointer-events:none;
+  font:800 12px/1 -apple-system,sans-serif;color:#5d4420;letter-spacing:.02em;
+  padding:5px 12px;border-radius:99px;background:linear-gradient(#fffdf3,#f6e8cf);
+  border:2px solid #e9b445;box-shadow:0 2px 6px rgba(90,60,10,.25)}
+.pad{position:absolute;left:0;top:0;margin-left:-180px;margin-top:-180px;width:360px;height:180px;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);cursor:pointer;
+  background:linear-gradient(160deg,rgba(255,253,243,.9),rgba(246,232,208,.85));
+  border:0;display:grid;place-items:center;text-align:center;filter:drop-shadow(0 8px 14px rgba(60,90,40,.3))}
+.pad::before{content:'';position:absolute;inset:6px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  border:2px dashed #e0b862;opacity:.9}
+.pad b{font:800 13px/1.2 -apple-system,sans-serif;color:#6d4f22;display:block}
+.pad s{font:800 11px/1 -apple-system,sans-serif;color:#c08a1f;text-decoration:none;display:block;margin-top:2px}
+.drag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;
+  filter:drop-shadow(0 7px 8px rgba(20,50,40,.45))}
+.drag img{width:100%;display:block;transform-origin:50% 100%}
+.coin{position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;
+  display:flex;align-items:center;gap:3px;font:800 12px/1 -apple-system,sans-serif;padding:3px 8px 3px 4px;
+  border-radius:99px;background:linear-gradient(#fffdf3,#f7e9cd);border:2px solid #e9b445;
+  color:#6a4a18;box-shadow:0 3px 9px rgba(90,60,10,.3)}
+.coin img{width:16px;height:16px}
+#hud{position:fixed;left:calc(10px + var(--sl));top:calc(8px + var(--st));right:calc(10px + var(--sr));
+  display:flex;gap:8px;align-items:center;pointer-events:none;z-index:5}
+.chip{display:flex;align-items:center;gap:5px;padding:3px 12px 3px 5px;border-radius:99px;
+  background:linear-gradient(#fffdf3,#f7e9cd);border:2px solid #e9b445;
+  box-shadow:0 3px 10px rgba(90,60,10,.22);font:800 16px/1 -apple-system,sans-serif;color:#6a4a18}
+.chip img{width:28px;height:28px;object-fit:contain}
+.chip.lvl{margin-left:auto;padding:4px 14px;font:800 14px/1;color:#8a6636}
+.chip.lvl b{color:#5d4420}
+#dock{position:fixed;left:0;right:0;bottom:0;padding:9px calc(9px + var(--sr)) calc(9px + var(--sb)) calc(9px + var(--sl));
+  display:flex;gap:7px;z-index:6;background:linear-gradient(#fffdf3,#f5e7c8);
+  border-top:2px solid #eccb8e;box-shadow:0 -8px 24px rgba(70,50,10,.18)}
+#dock button{flex:1;appearance:none;border:2px solid #e6d3ac;border-radius:14px;
+  background:linear-gradient(#fffdf3,#f8edd9);color:#8a6636;
+  font:800 13px/1 -apple-system,sans-serif;padding:12px 4px;letter-spacing:.01em;
+  box-shadow:0 1px 2px rgba(120,90,30,.12)}
+#dock button.on{background:linear-gradient(#ffd968,#f0a92c);border-color:#d99a22;color:#fff;
+  text-shadow:0 1px 0 rgba(140,90,10,.45);box-shadow:0 2px 0 #cd901f}
+#sheet{position:fixed;left:0;right:0;bottom:calc(60px + var(--sb));z-index:7;max-height:64dvh;display:none;
+  flex-direction:column;background:var(--cream);border:3px solid #eec26a;
+  border-radius:22px 22px 0 0;box-shadow:0 -16px 44px rgba(60,45,10,.35);
+  padding:0 calc(10px + var(--sr)) 12px calc(10px + var(--sl))}
+#sheet.open{display:flex;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.35}to{transform:none;opacity:1}}
+#sheet header{display:flex;align-items:center;gap:10px;margin:0 -1px 10px;padding:9px 12px;
+  background:linear-gradient(#ffd968,#efa92b);border-radius:18px 18px 8px 8px;
+  box-shadow:0 2px 0 rgba(180,120,20,.35) inset}
+#sheet h2{margin:0;font:800 17px/1.2 -apple-system,sans-serif;flex:1;color:#fff;
+  text-shadow:0 1px 1px rgba(140,85,10,.55)}
+#sheet .x{appearance:none;border:0;background:none;padding:2px;line-height:0}
+#sheet .x img{width:26px;height:26px;filter:drop-shadow(0 2px 2px rgba(90,50,0,.35))}
+#body{overflow:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;padding-bottom:4px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #f2e3c7}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font:800 14px/1.25 -apple-system,sans-serif;color:#5d4420}
+.row .t span{color:var(--brown2);font-size:12px}
+.av{width:50px;height:50px;border-radius:14px;background:radial-gradient(closest-side,#fff,#f4e6cc);
+  border:2px solid #eccf95;display:grid;place-items:center;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:contain}
+.btn{appearance:none;border:2px solid #e0cba1;border-radius:12px;
+  background:linear-gradient(#fffdf3,#f6e9d2);color:#7a5a2a;
+  font:800 13px/1 -apple-system,sans-serif;padding:9px 13px;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(120,90,30,.14)}
+.btn.gold{border-color:#d99a22;background:linear-gradient(#ffd968,#f0a92c);color:#fff;
+  text-shadow:0 1px 0 rgba(140,90,10,.45);box-shadow:0 2px 0 #cd901f}
+.btn.off{opacity:.45}
+.btn:disabled{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:9px;padding:2px 0 8px}
+.card{position:relative;border:2px solid #eccf95;border-radius:16px;
+  background:linear-gradient(#fffdf3,#fbf0dc);padding:7px 5px 6px;display:flex;flex-direction:column;gap:3px;
+  cursor:pointer;overflow:hidden;box-shadow:0 2px 5px rgba(120,80,20,.13)}
+.card.on{border-color:#f0b429;box-shadow:0 0 0 2px #f0b429 inset,0 2px 8px rgba(200,140,20,.35)}
+.card .dg{width:100%;height:66px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(90,70,30,.3))}
+.card .el{position:absolute;right:5px;top:5px;width:19px;height:26px;opacity:.95;
+  filter:drop-shadow(0 1px 2px rgba(60,40,0,.35))}
+.card b{font:800 11px/1.2 -apple-system,sans-serif;text-align:center;color:#5d4420}
+.card i{font:800 10px/1 -apple-system,sans-serif;color:#b08b4e;text-align:center}
+.bar{height:7px;border-radius:99px;background:#f0e0c2;overflow:hidden;margin-top:3px;
+  border:1px solid #e6d2ab}
+.bar s{display:block;height:100%;background:linear-gradient(90deg,#f7c94b,#ee9d24);width:0}
+.empty{color:var(--brown2);font-size:13px;padding:10px 2px}
+#toast{position:fixed;left:50%;top:calc(56px + var(--st));transform:translate(-50%,-8px);
+  background:linear-gradient(#fffdf3,#f8ecd8);border:2px solid #e9b445;border-radius:14px;padding:9px 15px;
+  font:800 13px/1 -apple-system,sans-serif;color:#6d4f22;opacity:0;transition:.22s;z-index:9;
+  pointer-events:none;max-width:86vw;box-shadow:0 6px 18px rgba(70,50,10,.28)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;
+  background:linear-gradient(#8ecbe9,#dceef9 60%,#f6fbfd);transition:.4s}
+#splash.gone{opacity:0;pointer-events:none}
+#splash div{text-align:center}
+#splash b{font:800 22px/1 -apple-system,sans-serif;letter-spacing:.01em;color:#4a7f9e}
+#splash i{display:block;margin-top:10px;color:#7fa3b8;font-size:12px}
+#splash .bar2{width:190px;height:8px;margin:16px auto 0;background:#fff;border:2px solid #bfdcee;
+  border-radius:99px;overflow:hidden}
+#splash .bar2 s{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd968,#f0a92c);transition:width .3s}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <img id="isleImg" src="art/isle/island01.webp" alt="">
+    <div id="props"></div>
+  </div>
+</div>
+<div id="hud">
+  <div class="chip"><img src="art/ui/ic-rn-gold-M.png" alt=""><b id="gold">0</b></div>
+  <div class="chip"><img src="art/ui/ic-rn-food-M.png" alt=""><b id="food">0</b></div>
+  <a class="chip lvl" href="lab.html" style="text-decoration:none">Lab</a>
+  <div class="chip lvl">Lv <b id="lvlv">1</b></div>
+</div>
+<div id="dock">
+  <button data-tab="hab" class="on">Habitats</button>
+  <button data-tab="roster">Dragons</button>
+  <button data-tab="breed">Breed</button>
+  <button data-tab="farm">Farm</button>
+  <button data-tab="shop">Shop</button>
+</div>
+<div id="sheet"><header><h2 id="title"></h2><button class="x" data-act="close"><img src="art/ui/bt-nav-close-2.png" alt=""></button></header><div id="body"></div></div>
+<div id="toast"></div>
+<div id="splash"><div><b>DRAGON CITY</b><i id="splashMsg">loading island…</i><div class="bar2"><s id="splashBar"></s></div></div></div>
+<script type="module">
+const $ = s => document.querySelector(s);
+const SAVE = 'dc.island.v1';
+const NEED = lvl => Math.round(60 * Math.pow(lvl, 1.45));
+const now = () => Date.now();
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+const PACK = await fetch('pack.json').then(r => r.json());
+const DR = new Map(PACK.dragons.map(d => [d.id, d]));
+const HABS = new Map(PACK.habitats.map(h => [h.id, h]));
+const EL_ICON = {p:'nature',e:'terra',f:'flame',w:'sea',i:'ice',el:'electric',
+  m:'metal',d:'dark',l:'legend',pu:'pure',wr:'war',li:'light',pr:'primal',
+  plant:'nature',earth:'terra',sea:'sea',electric:'electric',metal:'metal'};
+const elIcon = (m) => 'art/ui/ic-el-' + (EL_ICON[(m?.elements || [])[0]] || 'unknown') + '.png';
+
+/* ---------- island layout ---------- */
+const LAYOUT = [
+  {id:24, gx:0, gy:0}, {id:32, gx:3, gy:0}, {id:34, gx:6, gy:0},
+  {id:36, gx:0, gy:3}, {id:38, gx:3, gy:3}, {id:40, gx:6, gy:3}
+];
+const COST_HAB = {38: 900, 40: 1400};
+
+function fresh(){
+  const t = now();
+  return {
+    v:1, t, gold:420, food:26, lvl:1, xp:0,
+    habs: LAYOUT.map((l, i) => ({
+      i, id:l.id, gx:l.gx, gy:l.gy, built: i < 4, at: t
+    })),
+    dragons: [
+      {id:1000, lvl:1, xp:0, hab:0, at:t},
+      {id:1011, lvl:1, xp:0, hab:0, at:t},
+      {id:1012, lvl:1, xp:0, hab:0, at:t},
+      {id:1026, lvl:1, xp:0, hab:1, at:t},
+      {id:1031, lvl:1, xp:0, hab:2, at:t},
+      {id:1039, lvl:1, xp:0, hab:3, at:t}
+    ],
+    eggs: [], breed: [], plots: [{}, {}, {}, {}], last: t
+  };
+}
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (s && s.v === 1 && s.habs) return s; }catch(e){}
+  return fresh();
+}
+let S = load();
+const save = () => localStorage.setItem(SAVE, JSON.stringify(S));
+const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2100); };
+
+/* ---------- world ---------- */
+const ISO_X = 90, ISO_Y = 56, OX = 900, OY = 340, GRID = 8;
+const sx = (gx, gy) => OX + (gx - gy) * ISO_X;
+const sy = (gx, gy) => OY + (gx + gy) * ISO_Y;
+
+function habArt(id){
+  const h = HABS.get(id);
+  return h && h.key ? `art/hab/${h.key}.webp` : null;
+}
+function dragonArt(id){
+  const d = DR.get(id);
+  return d ? `art/dragons/${id}.webp` : null;
+}
+
+function renderWorld(){
+  const props = $('#props');
+  props.innerHTML = '';
+  for (const h of S.habs){
+    if (!h.built) continue;
+    const art = habArt(h.id);
+    const w = 2, hh = 2;
+    const cx = h.gx + w / 2, cy = h.gy + hh / 2;
+    const px = sx(cx, cy), py = sy(h.gx + w, h.gy + hh);
+    const width = (w + hh) * ISO_X * 0.95;
+    const el = document.createElement('div');
+    el.className = 'hab';
+    el.dataset.hab = h.i;
+    el.style.transform = `translate(${px}px,${py}px)`;
+    el.style.zIndex = String(200 + (h.gx + h.gy) * 10);
+    const img = document.createElement('img');
+    if (art) { img.src = art; img.style.width = width + 'px'; }
+    el.appendChild(img);
+    const sh = document.createElement('div');
+    sh.className = 'sh';
+    sh.style.width = width * 0.78 + 'px'; sh.style.height = width * 0.3 + 'px';
+    sh.style.marginTop = (-width * 0.06) + 'px';
+    el.appendChild(sh);
+    const pend = habPending(h);
+    if (pend > 0){
+      const coin = document.createElement('div');
+      coin.className = 'coin';
+      coin.innerHTML = '<img src="art/ui/ic-rn-gold-M.png" alt=""><span>' + pend + '</span>';
+      coin.style.marginTop = (-width * 0.80) + 'px';
+      el.appendChild(coin);
+    }
+    const inside = S.dragons.filter(d => d.hab === h.i);
+    inside.slice(0, 3).forEach((d, n) => {
+      const g = document.createElement('div');
+      g.className = 'drag';
+      g.style.width = (width * 0.34) + 'px';
+      const gi = document.createElement('img');
+      gi.src = dragonArt(d.id);
+      gi.className = 'a-idle';
+      gi.style.setProperty('--ph', (-(n * 1.7 + Math.random() * 0.8)).toFixed(2) + 's');
+      g.appendChild(gi);
+      const spread = inside.length > 1 ? (n - (inside.length - 1) / 2) : 0;
+      g.style.marginLeft = (spread * width * 0.20 + width * 0.02) + 'px';
+      g.style.marginTop = (-width * (0.26 + n * 0.03)) + 'px';
+      g.style.zIndex = String(300 + n);
+      el.appendChild(g);
+    });
+    props.appendChild(el);
+  }
+  for (const h of S.habs){
+    if (h.built) continue;
+    const px = sx(h.gx + 1, h.gy + 1), py = sy(h.gx + 2, h.gy + 2);
+    const pad = document.createElement('div');
+    pad.className = 'pad';
+    pad.dataset.hab = h.i;
+    pad.style.transform = `translate(${px}px,${py}px)`;
+    pad.style.zIndex = String(190 + (h.gx + h.gy) * 10);
+    pad.innerHTML = `<b>${(HABS.get(h.id)?.name || 'Clearing').replace(/ level \d/i,'')}</b><s>${COST_HAB[h.id] || 900} gold</s>`;
+    props.appendChild(pad);
+  }
+}
+
+function fit(){
+  const vw = innerWidth, vh = innerHeight;
+  const ICX = 960, ICY = 660;
+  const s = vh > vw ? Math.min(vw / 1440, vh / 1850) : Math.min(vw / 2260, vh / 1240);
+  $('#world').style.transform =
+    `translate(${vw / 2 - ICX * s}px,${vh * (vh > vw ? 0.40 : 0.46) - ICY * s}px) scale(${s})`;
+}
+
+/* ---------- economy ---------- */
+function habRate(h){
+  const n = S.dragons.filter(d => d.hab === h.i).length;
+  return 2 + n * 1.6;
+}
+function habPending(h){
+  const mins = clamp((now() - (h.at || now())) / 60000, 0, 480);
+  return Math.floor(mins * habRate(h));
+}
+function collectAll(){
+  let got = 0;
+  for (const h of S.habs){
+    if (!h.built) continue;
+    const p = habPending(h);
+    if (p > 0){ got += p; h.at = now(); }
+  }
+  if (got){ S.gold += got; save(); refresh(); toast(`Collected ${got} gold`); }
+  else toast('Nothing to collect yet');
+}
+function feed(d){
+  const cost = 2;
+  if (S.food < cost) return toast('Need 2 food — harvest the farm');
+  S.food -= cost;
+  const need = NEED(d.lvl);
+  d.xp += 14;
+  let ups = 0;
+  while (d.xp >= NEED(d.lvl) && d.lvl < 40){ d.xp -= NEED(d.lvl); d.lvl++; ups++; }
+  if (ups){ S.gold += 12 * d.lvl; toast(`${DR.get(d.id)?.name} reached level ${d.lvl}`); }
+  save(); refresh();
+}
+
+/* ---------- breeding ---------- */
+function breedResult(a, b){
+  const A = DR.get(a.id), B = DR.get(b.id);
+  const pool = PACK.dragons.filter(d => d.rarity <= Math.min(4, Math.max(A.rarity, B.rarity) + 1)
+    && d.elements.some(e => (A.elements || []).includes(e) || (B.elements || []).includes(e)));
+  const src = pool.length ? pool : PACK.dragons;
+  return src[Math.floor(Math.random() * src.length)];
+}
+
+/* ---------- sheets ---------- */
+let tab = 'hab', sel = {hab: 0, a: null, b: null, crop: null};
+
+function openSheet(kind, arg){
+  tab = kind;
+  if (arg !== undefined) sel.hab = arg;
+  $('#sheet').classList.add('open');
+  document.querySelectorAll('#dock button').forEach(b => b.classList.toggle('on', b.dataset.tab === kind));
+  renderSheet();
+}
+function closeSheet(){ $('#sheet').classList.remove('open');
+  document.querySelectorAll('#dock button').forEach(b => b.classList.remove('on')); }
+
+function fmt(ms){
+  if (ms <= 0) return 'ready';
+  const s = Math.ceil(ms / 1000);
+  if (s < 60) return s + 's';
+  const m = Math.floor(s / 60);
+  if (m < 60) return m + 'm ' + (s % 60) + 's';
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + 'h ' + (m % 60) + 'm';
+  return Math.floor(h / 24) + 'd ' + (h % 24) + 'h';
+}
+
+function cardHTML(d, i, extra, act){
+  const m = DR.get(d.id);
+  return `<div class="card ${extra || ''}" data-act="${act || 'detail'}" data-id="${i}">
+    <img class="el" src="${elIcon(m)}" alt="">
+    <img class="dg" src="${dragonArt(d.id)}" alt="">
+    <b>${m?.name || 'Dragon'}</b><i>Lv ${d.lvl}</i></div>`;
+}
+
+function renderSheet(){
+  const title = $('#title'), body = $('#body');
+  if (tab === 'hab'){
+    const h = S.habs[sel.hab] || S.habs[0];
+    const meta = HABS.get(h.id);
+    title.textContent = meta ? meta.name : 'Habitat';
+    if (!h.built){
+      const cost = COST_HAB[h.id] || 900;
+      body.innerHTML = `<div class="empty">This habitat has not been cleared yet.</div>
+        <button class="btn gold" data-act="buyhab" data-id="${h.i}">Clear for ${cost} gold</button>`;
+      return;
+    }
+    const inside = S.dragons.filter(d => d.hab === h.i);
+    const pend = habPending(h);
+    let html = `<div class="row"><div class="t"><b>${pend} gold ready</b><span>${habRate(h).toFixed(1)} per minute · caps at 8h</span></div>
+      <button class="btn gold" data-act="collect">Collect</button></div>`;
+    html += `<div class="row"><div class="t"><b>${inside.length} of 3 dragons</b><span>${meta ? meta.element || 'neutral' : ''} habitat</span></div>
+      <button class="btn" data-act="move">Place dragon</button></div>`;
+    inside.forEach(d => {
+      const pct = Math.min(100, Math.round(d.xp / NEED(d.lvl) * 100));
+      html += `<div class="row"><div class="av"><img src="${dragonArt(d.id)}" alt=""></div>
+        <div class="t"><b>${DR.get(d.id)?.name || 'Dragon'}</b><span>Level ${d.lvl} · ${d.xp}/${NEED(d.lvl)} xp</span>
+        <div class="bar"><s style="width:${pct}%"></s></div></div>
+        <button class="btn" data-act="feed" data-id="${S.dragons.indexOf(d)}">Feed 2</button></div>`;
+    });
+    if (!inside.length) html += `<div class="empty">No dragons here. Place one to start earning.</div>`;
+    body.innerHTML = html;
+    return;
+  }
+  if (tab === 'roster'){
+    title.textContent = `Dragons — ${S.dragons.length}`;
+    let html = `<div class="grid">` + S.dragons.map((d, i) => cardHTML(d, i)).join('') + `</div>`;
+    const eggs = S.eggs.length ? `<div class="row"><div class="t"><b>${S.eggs.length} egg${S.eggs.length > 1 ? 's' : ''} incubating</b><span>open Breed to check</span></div></div>` : '';
+    body.innerHTML = html + eggs;
+    return;
+  }
+  if (tab === 'breed'){
+    title.textContent = 'Breeding Mountain';
+    const ready = S.breed.filter(b => b.done <= now());
+    let html = '';
+    if (S.breed.length){
+      html += S.breed.map((b, i) => `<div class="row"><div class="t"><b>${DR.get(b.a)?.name} × ${DR.get(b.b)?.name}</b>
+        <span>${b.done <= now() ? 'egg ready' : fmt(b.done - now())}</span></div>
+        ${b.done <= now() ? `<button class="btn" data-act="takeegg" data-id="${i}">Take egg</button>` : ''}</div>`).join('');
+    }
+    html += S.eggs.map((e, i) => `<div class="row"><div class="av"><img src="art/hab/0032_habitat_ice_d_1.webp" style="opacity:.35"></div>
+      <div class="t"><b>${DR.get(e.id)?.name} egg</b><span>${e.done <= now() ? 'hatching now' : fmt(e.done - now())}</span>
+      <div class="bar"><s style="width:${clamp(100 - (e.done - now()) / (e.total || 1) * 100, 0, 100)}%"></s></div></div>
+      <button class="btn" ${e.done > now() ? 'disabled' : ''} data-act="hatch" data-id="${i}">Hatch</button></div>`).join('');
+    const a = sel.a != null ? S.dragons[sel.a] : null, b = sel.b != null ? S.dragons[sel.b] : null;
+    html += `<div class="row"><div class="t"><b>${a ? DR.get(a.id)?.name : 'pick a dragon'}</b><span>parent one</span></div>
+      <button class="btn" data-act="pick" data-id="a">Choose</button></div>`;
+    html += `<div class="row"><div class="t"><b>${b ? DR.get(b.id)?.name : 'pick a dragon'}</b><span>parent two</span></div>
+      <button class="btn" data-act="pick" data-id="b">Choose</button></div>`;
+    html += `<div class="row"><div class="t"><b>150 gold</b><span>breeding takes ${a && b ? fmt(Math.max(60, (a.breed + b.breed) / 4) * 1000) : '—'}</span></div>
+      <button class="btn gold" data-act="breed">Breed</button></div>`;
+    if (sel.pick){
+      html += `<div class="grid">` + S.dragons.map((d, i) =>
+        cardHTML(d, i, sel[sel.pick] === i ? 'on' : '', 'setpick')).join('') + `</div>`;
+    }
+    body.innerHTML = html;
+    return;
+  }
+  if (tab === 'farm'){
+    title.textContent = 'Farms';
+    const crops = [45, 90, 360].map(s => PACK.crops.find(c => c.seconds === s)).filter(Boolean);
+    let html = '';
+    S.plots.forEach((p, i) => {
+      if (!p.crop){
+        html += `<div class="row"><div class="t"><b>Plot ${i + 1}</b><span>empty</span></div>
+          ${crops.map(c => `<button class="btn" data-act="plant" data-id="${i}" data-crop="${c.id}">${c.seconds}s · ${c.value} food</button>`).join('')}</div>`;
+      } else {
+        const c = PACK.crops.find(x => x.id === p.crop);
+        const left = p.done - now();
+        html += `<div class="row"><div class="t"><b>${left <= 0 ? 'Ready to harvest' : 'Growing'}</b>
+          <span>${left <= 0 ? `${c.value} food` : fmt(left)}</span>
+          <div class="bar"><s style="width:${clamp(100 - left / (c.seconds * 1000) * 100, 0, 100)}%"></s></div></div>
+          <button class="btn ${left <= 0 ? 'gold' : 'off'}" data-act="harvest" data-id="${i}">Harvest</button></div>`;
+      }
+    });
+    body.innerHTML = html;
+    return;
+  }
+  if (tab === 'shop'){
+    title.textContent = 'Market';
+    const owned = new Set(S.dragons.map(d => d.id));
+    const stock = PACK.dragons.filter(d => !owned.has(d.id) && d.rarity <= 3).slice(0, 18);
+    let html = `<div class="grid">` + stock.map(d => {
+      const cost = 120 + d.rarity * 90;
+      return `<div class="card" data-act="buydragon" data-id="${d.id}" data-cost="${cost}">
+        <img class="el" src="${elIcon(d)}" alt=""><img class="dg" src="art/dragons/${d.id}.webp" alt="">
+        <b>${d.name}</b><i>${cost} gold</i></div>`;
+    }).join('') + `</div>`;
+    html += S.habs.filter(h => !h.built).map(h => `<div class="row"><div class="t">
+      <b>${HABS.get(h.id)?.name}</b><span>new habitat</span></div>
+      <button class="btn gold" data-act="buyhab" data-id="${h.i}">${COST_HAB[h.id] || 900} gold</button></div>`).join('');
+    body.innerHTML = html;
+    return;
+  }
+}
+
+/* ---------- actions ---------- */
+function act(name, id, el){
+  if (name === 'close') return closeSheet();
+  if (name === 'collect') return collectAll();
+  if (name === 'feed') return feed(S.dragons[+id]);
+  if (name === 'buyhab'){
+    const h = S.habs[+id], cost = COST_HAB[h.id] || 900;
+    if (S.gold < cost) return toast('Not enough gold');
+    S.gold -= cost; h.built = true; h.at = now(); save(); renderWorld(); refresh(); renderSheet();
+    return toast('Habitat cleared');
+  }
+  if (name === 'plant'){
+    const c = PACK.crops.find(x => x.id === +el.dataset.crop);
+    S.plots[+id] = {crop: c.id, done: now() + c.seconds * 1000};
+    save(); renderSheet(); return;
+  }
+  if (name === 'harvest'){
+    const p = S.plots[+id], c = PACK.crops.find(x => x.id === p.crop);
+    if (p.done > now()) return toast('Still growing');
+    S.food += c.value; S.plots[+id] = {}; save(); refresh(); renderSheet();
+    return toast(`+${c.value} food`);
+  }
+  if (name === 'pick'){ sel.pick = id; renderSheet(); return; }
+  if (name === 'setpick'){ sel[sel.pick] = +id; sel.pick = null; renderSheet(); return; }
+  if (name === 'breed'){
+    const a = S.dragons[sel.a], b = S.dragons[sel.b];
+    if (!a || !b || a === b) return toast('Pick two different dragons');
+    if (S.gold < 150) return toast('Need 150 gold');
+    S.gold -= 150;
+    const dur = Math.max(60, (a.breed + b.breed) / 4) * 1000;
+    S.breed.push({a: a.id, b: b.id, done: now() + dur});
+    sel.a = sel.b = null; save(); refresh(); renderSheet(); return toast('Breeding started');
+  }
+  if (name === 'takeegg'){
+    const b = S.breed[+id];
+    const out = breedResult({id: b.a}, {id: b.b});
+    const total = Math.max(45, out.hatch) * 1000;
+    S.breed.splice(+id, 1);
+    S.eggs.push({id: out.id, done: now() + total, total});
+    save(); renderSheet(); return toast('Egg collected');
+  }
+  if (name === 'hatch'){
+    const e = S.eggs[+id];
+    if (e.done > now()) return toast('Not ready');
+    S.eggs.splice(+id, 1);
+    const hab = S.habs.find(h => h.built && S.dragons.filter(d => d.hab === h.i).length < 3);
+    S.dragons.push({id: e.id, lvl:1, xp:0, hab: hab ? hab.i : 0, at: now()});
+    S.gold += 40; save(); renderWorld(); refresh(); renderSheet();
+    return toast(`${DR.get(e.id)?.name} hatched`);
+  }
+  if (name === 'buydragon'){
+    const cost = +el.dataset.cost;
+    if (S.gold < cost) return toast('Not enough gold');
+    S.gold -= cost;
+    const hab = S.habs.find(h => h.built && S.dragons.filter(d => d.hab === h.i).length < 3);
+    S.dragons.push({id: +id, lvl:1, xp:0, hab: hab ? hab.i : 0, at: now()});
+    save(); renderWorld(); refresh(); renderSheet(); return toast('Dragon joined the island');
+  }
+  if (name === 'detail'){
+    const d = S.dragons[+id], m = DR.get(d.id);
+    $('#title').textContent = m?.name || 'Dragon';
+    $('#body').innerHTML = `<div class="row"><div class="av"><img src="${dragonArt(d.id)}" alt=""></div>
+      <div class="t"><b>Level ${d.lvl}</b><span>${(m?.elements || []).join(' · ') || 'neutral'} · ${m?.letter || ''} rarity</span></div></div>
+      <div class="row"><div class="t"><b>${d.xp} / ${NEED(d.lvl)} xp</b><span>feeding costs 2 food</span></div>
+      <button class="btn" data-act="feed" data-id="${id}">Feed</button></div>
+      <div class="row"><div class="t"><b>${m?.life || 0} life · ${m?.attack || 0} attack</b><span>hatches in ${fmt((m?.hatch || 60) * 1000)}</span></div></div>`;
+  }
+  if (name === 'move'){
+    const free = S.habs.filter(h => h.built && S.dragons.filter(d => d.hab === h.i).length < 3);
+    toast(free.length ? `Free space in ${free.map(h => HABS.get(h.id)?.name).join(', ')}` : 'Every habitat is full');
+  }
+}
+
+/* ---------- chrome ---------- */
+function refresh(){
+  $('#gold').textContent = Math.floor(S.gold);
+  $('#food').textContent = Math.floor(S.food);
+  $('#lvlv').textContent = S.lvl;
+  save();
+}
+function tick(){
+  refresh();
+  if ($('#sheet').classList.contains('open') && (tab === 'breed' || tab === 'farm' || tab === 'hab')) renderSheet();
+}
+
+document.querySelectorAll('#dock button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.tab === 'hab'){ openSheet('hab', 0); } else { openSheet(b.dataset.tab); }
+}));
+$('#props').addEventListener('click', e => {
+  const el = e.target.closest('.hab, .pad'); if (!el) return;
+  openSheet('hab', +el.dataset.hab);
+});
+$('#sheet').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  act(b.dataset.act, b.dataset.id, b);
+});
+addEventListener('resize', fit);
+
+renderWorld(); fit(); refresh();
+const q = new URLSearchParams(location.search).get('open');
+if (q) openSheet(q, 0);
+setInterval(tick, 1000);
+setTimeout(() => { $('#splashBar').style.width = '100%'; }, 120);
+setTimeout(() => { const sp = $('#splash'); sp.classList.add('gone'); sp.style.display = 'none'; }, 420);
+</script>
+</body>
+</html>

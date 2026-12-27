@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Dragon City — Animation Lab</title>
+<link rel="stylesheet" href="anim.css">
+<style>
+:root{--cream:#fffdf3;--gold:#f0b429;--brown:#6d4f22;--brown2:#9b7b47}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;color:var(--brown);
+  font:600 15px/1.35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  background:linear-gradient(#8ecbe9,#dceef9 55%,#f2f8fc)}
+.wrap{max-width:1000px;margin:0 auto;padding:14px 14px 28px}
+h1{font:800 20px/1.2;color:#4a7f9e;margin:0 0 4px}
+.sub{color:#7fa3b8;font-size:12px;margin-bottom:14px}
+.panel{background:var(--cream);border:3px solid #eec26a;border-radius:20px;
+  box-shadow:0 10px 26px rgba(40,80,110,.18);padding:12px;margin-bottom:14px}
+.bar{display:flex;gap:7px;flex-wrap:wrap}
+button{appearance:none;border:2px solid #e6d3ac;border-radius:12px;
+  background:linear-gradient(#fffdf3,#f8edd9);color:#8a6636;
+  font:800 13px/1 -apple-system,sans-serif;padding:10px 12px;cursor:pointer}
+button.on{background:linear-gradient(#ffd968,#f0a92c);border-color:#d99a22;color:#fff;
+  text-shadow:0 1px 0 rgba(140,90,10,.45);box-shadow:0 2px 0 #cd901f}
+.speed{display:flex;align-items:center;gap:8px;margin-top:10px;color:#8a6636;font-size:13px}
+.speed input{flex:1;-webkit-appearance:none;appearance:none;height:10px;border-radius:99px;
+  background:linear-gradient(90deg,#ffe9a8,#f5c86a);border:2px solid #e6d3ac;outline:none}
+.speed input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(#ffd968,#f0a92c);border:2px solid #d99a22;
+  box-shadow:0 2px 5px rgba(120,80,10,.3)}
+.stage{position:relative;height:270px;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(78% 70% at 50% 70%,#7fcf9b,#4f9c72 66%,#39785a)}
+.stage img.hab{position:absolute;left:50%;bottom:-16px;width:330px;transform:translateX(-50%);
+  filter:drop-shadow(0 14px 16px rgba(10,40,20,.35))}
+.stage .dragon{position:absolute;left:50%;bottom:38px;width:118px;transform:translateX(-50%);z-index:2;margin:0;
+  filter:drop-shadow(0 10px 10px rgba(20,50,40,.4))}
+.stage .dragon img{width:100%;display:block}
+.stage .label{position:absolute;left:12px;top:10px;font:800 13px/1;color:#fff;
+  background:rgba(30,70,50,.45);padding:5px 10px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+.card{position:relative;border:2px solid #eccf95;border-radius:14px;cursor:pointer;
+  background:linear-gradient(#fffdf3,#fbf0dc);padding:8px 6px 6px;text-align:center;
+  box-shadow:0 2px 5px rgba(120,80,20,.13)}
+.card img{width:100%;height:62px;object-fit:contain;display:block;
+  filter:drop-shadow(0 3px 4px rgba(90,70,30,.3))}
+.card b{display:block;font:800 10px/1.2;color:#5d4420;margin-top:3px}
+.card i{display:block;font:800 9px/1;color:#b08b4e;margin-top:2px}
+.tip{color:#7fa3b8;font-size:12px;margin-top:10px}
+a.back{color:#4a7f9e;font:800 13px/1;text-decoration:none;margin-bottom:8px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← back to the island</a>
+  <h1>Animation lab</h1>
+  <div class="sub">Tier A — transform-only clips on the real dragon art. Tap a clip, drag the speed, tap a dragon to cycle its clip.</div>
+
+  <div class="panel">
+    <div class="bar" id="clips"></div>
+    <div class="speed"><span>speed</span><input id="spd" type="range" min="0.4" max="2" step="0.05" value="1"><b id="spdv">1.0×</b></div>
+  </div>
+
+  <div class="panel">
+    <div class="stage">
+      <img class="hab" id="hab" src="art/hab/0024_habitat_plant_c_1.webp" alt="">
+      <div class="dragon"><img id="hero" src="art/dragons/1011.webp" alt=""></div>
+      <div class="label" id="heroLabel">Terra Dragon · idle</div>
+    </div>
+    <div class="bar" style="margin-top:10px">
+      <button id="food">Feed it</button>
+      <button id="night">Night</button>
+      <button id="cheer">Level up</button>
+    </div>
+    <div class="tip">Feed leans the dragon into an eat cycle then back to idle; night drops everything to sleep; level up plays the hop.</div>
+  </div>
+
+  <div class="panel">
+    <div class="grid" id="grid"></div>
+    <div class="tip">Each dragon gets its own phase offset so the island never moves in lockstep.</div>
+  </div>
+</div>
+<script type="module">
+const $ = s => document.querySelector(s);
+const PACK = await fetch('pack.json').then(r => r.json());
+const CLIPS = ['idle', 'walk', 'eat', 'sleep', 'cheer', 'work'];
+let clip = 'idle', speed = 1;
+
+const setClip = (el, c) => { for (const k of CLIPS) el.classList.remove('a-' + k); el.classList.add('a-' + c); };
+
+$('#clips').innerHTML = CLIPS.map(c =>
+  `<button data-clip="${c}" class="${c === clip ? 'on' : ''}">${c}</button>`).join('');
+$('#clips').addEventListener('click', e => {
+  const b = e.target.closest('[data-clip]'); if (!b) return;
+  clip = b.dataset.clip;
+  document.querySelectorAll('#clips button').forEach(x => x.classList.toggle('on', x.dataset.clip === clip));
+  applyAll();
+});
+
+function applyAll(){
+  const hero = $('#hero');
+  setClip(hero, clip);
+  hero.style.setProperty('--dur', (3.6 / speed) + 's');
+  $('#heroLabel').textContent = `${PACK.dragons.find(d => d.id === +hero.dataset.id)?.name || 'Dragon'} · ${clip}`;
+  document.querySelectorAll('.card img').forEach((im, i) => {
+    setClip(im, im.dataset.clip || clip);
+    im.style.setProperty('--dur', (3.6 / speed) + 's');
+    im.style.setProperty('--ph', (-(i * 0.37) % 3.6) + 's');
+  });
+}
+
+$('#spd').addEventListener('input', e => {
+  speed = +e.target.value;
+  $('#spdv').textContent = speed.toFixed(1) + '×';
+  applyAll();
+});
+
+const hero = $('#hero');
+hero.dataset.id = 1011;
+
+function oneShot(c, back = 'idle', ms = 1600){
+  setClip(hero, c);
+  $('#heroLabel').textContent = `${PACK.dragons.find(d => d.id === +hero.dataset.id)?.name} · ${c}`;
+  setTimeout(() => { setClip(hero, back); applyAll(); }, ms / speed);
+}
+$('#food').addEventListener('click', () => oneShot('eat', 'idle', 1500));
+$('#cheer').addEventListener('click', () => oneShot('cheer', 'idle', 1400));
+$('#night').addEventListener('click', () => {
+  clip = (clip === 'sleep' ? 'idle' : 'sleep');
+  document.querySelectorAll('#clips button').forEach(x => x.classList.toggle('on', x.dataset.clip === clip));
+  applyAll();
+});
+
+$('#grid').innerHTML = PACK.dragons.slice(0, 24).map((d, i) =>
+  `<div class="card" data-i="${i}"><img src="art/dragons/${d.id}.webp" alt=""
+     class="a-${CLIPS[i % CLIPS.length]}" style="--ph:-${(i * .37) % 3.6}s"><b>${d.name}</b>
+   <i>${CLIPS[i % CLIPS.length]}</i></div>`).join('');
+$('#grid').addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  const im = c.querySelector('img');
+  const cur = CLIPS.find(k => im.classList.contains('a-' + k)) || 'idle';
+  const next = CLIPS[(CLIPS.indexOf(cur) + 1) % CLIPS.length];
+  im.dataset.clip = next; setClip(im, next);
+  c.querySelector('i').textContent = next;
+  im.style.setProperty('--dur', (3.6 / speed) + 's');
+});
+applyAll();
+</script>
+</body>
+</html>

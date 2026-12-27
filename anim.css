@@ -1,0 +1,63 @@
+/* Tier A animation: transform-only clips on the real dragon art.
+   One keyframe set per clip, driven by --dur (cycle length) and --ph (phase offset),
+   so a dozen dragons on screen never move in lockstep. */
+
+@keyframes k-idle{
+  0%,100%{transform:translateY(0) rotate(0deg) scale(1,1)}
+  25%{transform:translateY(-1.4%) rotate(.9deg) scale(1.008,1.03)}
+  50%{transform:translateY(.3%) rotate(0deg) scale(1,1.004)}
+  75%{transform:translateY(-1%) rotate(-.9deg) scale(1.01,1.026)}
+}
+@keyframes k-walk{
+  0%{transform:translateY(0) rotate(-2.5deg) scale(1.02,.98)}
+  28%{transform:translateY(-9%) rotate(1.5deg) scale(.98,1.04)}
+  52%{transform:translateY(0) rotate(2.5deg) scale(1.02,.98)}
+  74%{transform:translateY(-4.5%) rotate(-1deg) scale(1,1.02)}
+  100%{transform:translateY(0) rotate(-2.5deg) scale(1.02,.98)}
+}
+@keyframes k-eat{
+  0%,100%{transform:rotate(0deg) translateY(0) scale(1,1)}
+  18%{transform:rotate(6deg) translateY(3.5%) scale(1.01,.97)}
+  34%{transform:rotate(3.5deg) translateY(1%) scale(1,.99)}
+  52%{transform:rotate(7.5deg) translateY(4.5%) scale(1.01,.96)}
+  70%{transform:rotate(3deg) translateY(1%) scale(1,.99)}
+  86%{transform:rotate(5deg) translateY(2.5%) scale(1.005,.98)}
+}
+@keyframes k-sleep{
+  0%,100%{transform:rotate(-4deg) scale(1,1)}
+  50%{transform:rotate(-4deg) scale(1.025,1.05) translateY(.8%)}
+}
+@keyframes k-cheer{
+  0%{transform:translateY(0) rotate(0deg)}
+  14%{transform:translateY(-15%) rotate(-7deg)}
+  28%{transform:translateY(0) rotate(5deg)}
+  42%{transform:translateY(-12%) rotate(7deg)}
+  56%{transform:translateY(0) rotate(-5deg)}
+  72%{transform:translateY(-7%) rotate(3deg)}
+  100%{transform:translateY(0) rotate(0deg)}
+}
+@keyframes k-work{
+  0%,100%{transform:rotate(0deg) translateY(0)}
+  30%{transform:rotate(-5deg) translateY(-3%)}
+  60%{transform:rotate(4deg) translateY(2%)}
+}
+
+.a-idle,.a-walk,.a-eat,.a-sleep,.a-cheer,.a-work{
+  animation-duration:var(--dur,3.6s);
+  animation-delay:var(--ph,0s);
+  animation-iteration-count:infinite;
+  animation-timing-function:ease-in-out;
+  animation-fill-mode:both;
+  transform-origin:50% 100%;
+  will-change:transform;
+}
+.a-idle{animation-name:k-idle;animation-duration:calc(var(--dur,3.6s) * 1)}
+.a-walk{animation-name:k-walk;animation-duration:calc(var(--dur,3.6s) * .17)}
+.a-eat{animation-name:k-eat;animation-duration:calc(var(--dur,3.6s) * .3)}
+.a-sleep{animation-name:k-sleep;animation-duration:calc(var(--dur,3.6s) * 1.25)}
+.a-cheer{animation-name:k-cheer;animation-duration:calc(var(--dur,3.6s) * .36)}
+.a-work{animation-name:k-work;animation-duration:calc(var(--dur,3.6s) * .5)}
+
+@media (prefers-reduced-motion:reduce){
+  .a-idle,.a-walk,.a-eat,.a-sleep,.a-cheer,.a-work{animation:none}
+}
