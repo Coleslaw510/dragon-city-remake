@@ -580,6 +580,8 @@ const q = new URLSearchParams(location.search).get('open');
 if (q) openSheet(q, 0);
 setInterval(tick, 1000);
 setInterval(tick, 1000);
+setTimeout(() => { $('#splashBar').style.width = '100%'; }, 120);
+setTimeout(() => { const sp = $('#splash'); sp.classList.add('gone'); sp.style.display = 'none'; }, 420);
 </script>
 </body>
 </html>
