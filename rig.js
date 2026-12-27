@@ -15,7 +15,8 @@ export function buildRig(id, rig, opts = {}) {
   root.style.width = wpx + 'px';
   root.style.height = Math.round(wpx * rig.h / rig.w) + 'px';
 
-  for (const band of BANDS) {
+  const bands = rig.layers.legL ? splitBands : BANDS;
+  for (const band of bands) {
     const wrap = document.createElement('div');
     wrap.className = 'band b-' + band;
     wrap.style.setProperty('--ph', opts.phase || '0s');
@@ -42,3 +43,5 @@ export function setSpeed(root, speed) {
   for (const el of root.querySelectorAll('.band'))
     el.style.animationDuration = (3.6 / speed).toFixed(2) + 's';
 }
+export const BANDS = ['head', 'torso', 'legs'];
+const splitBands = ['head', 'torso', 'legL', 'legR'];

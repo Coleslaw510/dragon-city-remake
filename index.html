@@ -48,7 +48,7 @@ html,body{margin:0;height:100%;overflow:hidden;color:var(--brown);
 .pad b{font:800 13px/1.2 -apple-system,sans-serif;color:#6d4f22;display:block}
 .pad s{font:800 11px/1 -apple-system,sans-serif;color:#c08a1f;text-decoration:none;display:block;margin-top:2px}
 .drag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;
-  filter:drop-shadow(0 7px 8px rgba(20,50,40,.45))}
+  filter:drop-shadow(0 7px 8px rgba(20,50,40,.45));transition:transform 2.4s cubic-bezier(.33,.01,.4,1)}
 .drag img{width:100%;display:block;transform-origin:50% 100%}
 .coin{position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;
   display:flex;align-items:center;gap:3px;font:800 12px/1 -apple-system,sans-serif;padding:3px 8px 3px 4px;
@@ -577,3 +577,30 @@ setTimeout(() => { const sp = $('#splash'); sp.classList.add('gone'); sp.style.d
 </script>
 </body>
 </html>
+import { buildRig, playRig } from './rig.js';
+
+/* dragons take a stroll now and then: walk out, look around, walk back */
+function stroll(g){
+  if (g.dataset.roam) return;
+  const rig = g.querySelector('.rig');
+  if (!rig) return;
+  g.dataset.roam = '1';
+  const dir = Math.random() < 0.5 ? -1 : 1;
+  const dist = Math.round(g.offsetWidth * (0.8 + Math.random() * 1.1));
+  const pose = (dx, dy, f) =>
+    `translate(-50%,-100%) translate(${dx}px,${dy}px) scaleX(${f})`;
+  g.style.transform = pose(dir * dist, Math.abs(dist) * 0.2, dir);
+  playRig(rig, 'walk');
+  setTimeout(() => {
+    playRig(rig, 'idle');
+    setTimeout(() => { playRig(rig, 'walk'); g.style.transform = pose(0, 0, -dir); }, 1000);
+  }, 2500);
+  setTimeout(() => {
+    playRig(rig, 'idle'); g.style.transform = pose(0, 0, -dir); delete g.dataset.roam;
+  }, 5000);
+}
+setInterval(() => {
+  const free = [...document.querySelectorAll('.drag')]
+    .filter(g => g.querySelector('.rig') && !g.dataset.roam);
+  if (free.length) stroll(free[Math.floor(Math.random() * free.length)]);
+}, 6000);

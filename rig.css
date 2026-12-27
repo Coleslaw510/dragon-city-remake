@@ -10,6 +10,7 @@
 .b-head{transform-origin:50% var(--j1,34%)}
 .b-torso{transform-origin:50% 100%}
 .b-legs{transform-origin:50% var(--j2,66%)}
+.b-legL,.b-legR{transform-origin:50% var(--j2,66%)}
 
 /* idle: the neck settles, the ribcage swells, the feet stay planted */
 @keyframes h-idle{0%,100%{transform:rotate(0deg) translateY(0)}45%{transform:rotate(-1.7deg) translateY(-.5%)}}
@@ -63,3 +64,13 @@
 @media (prefers-reduced-motion:reduce){
   .rig .band{animation:none}
 }
+@keyframes leg-step{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-1.6%)}}
+.rig[data-clip="walk"] .b-legL{animation-name:leg-step}
+.rig[data-clip="walk"] .b-legR{animation-name:leg-step;animation-direction:reverse}
+.rig[data-clip="idle"] .b-legL{animation-name:l-idle}
+.rig[data-clip="idle"] .b-legR{animation-name:l-idle}
+.rig[data-clip="eat"] .b-legL,.rig[data-clip="eat"] .b-legR{animation-name:l-eat}
+.rig[data-clip="sleep"] .b-legL,.rig[data-clip="sleep"] .b-legR{animation-name:l-sleep}
+.rig[data-clip="cheer"] .b-legL{animation-name:l-cheer}
+.rig[data-clip="cheer"] .b-legR{animation-name:l-cheer;animation-direction:reverse}
+.rig[data-clip="work"] .b-legL,.rig[data-clip="work"] .b-legR{animation-name:l-work}
