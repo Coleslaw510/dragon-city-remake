@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta http-equiv="Cache-Control" content="no-store">
 <link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="rig.css">
 <title>Dragon City — Island</title>
 <style>
 :root{
@@ -141,6 +142,7 @@ html,body{margin:0;height:100%;overflow:hidden;color:var(--brown);
   <div class="chip"><img src="art/ui/ic-rn-gold-M.png" alt=""><b id="gold">0</b></div>
   <div class="chip"><img src="art/ui/ic-rn-food-M.png" alt=""><b id="food">0</b></div>
   <a class="chip" href="lab.html" style="text-decoration:none">Lab</a>
+  <a class="chip" href="rig.html" style="text-decoration:none">Rig</a>
   <div class="chip lvl">Lv <b id="lvlv">1</b></div>
 </div>
 <div id="dock">
@@ -154,6 +156,7 @@ html,body{margin:0;height:100%;overflow:hidden;color:var(--brown);
 <div id="toast"></div>
 <div id="splash"><div><b>DRAGON CITY</b><i id="splashMsg">loading island…</i><div class="bar2"><s id="splashBar"></s></div></div></div>
 <script type="module">
+import { buildRig } from './rig.js';
 const $ = s => document.querySelector(s);
 const SAVE = 'dc.island.v1';
 const NEED = lvl => Math.round(60 * Math.pow(lvl, 1.45));
@@ -161,6 +164,7 @@ const now = () => Date.now();
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 const PACK = await fetch('pack.json').then(r => r.json());
+const RIGS = await fetch('art/rig/rig.json').then(r => r.json());
 const DR = new Map(PACK.dragons.map(d => [d.id, d]));
 const HABS = new Map(PACK.habitats.map(h => [h.id, h]));
 const EL_ICON = {p:'nature',e:'terra',f:'flame',w:'sea',i:'ice',el:'electric',
@@ -252,14 +256,21 @@ function renderWorld(){
       const g = document.createElement('div');
       g.className = 'drag';
       g.style.width = (width * 0.34) + 'px';
-      const gi = document.createElement('img');
-      gi.src = dragonArt(d.id);
-      gi.className = 'a-idle';
-      gi.style.setProperty('--ph', (-(n * 1.7 + Math.random() * 0.8)).toFixed(2) + 's');
-      g.appendChild(gi);
+      const phase = (-(n * 1.7 + Math.random() * 0.8)).toFixed(2) + 's';
+      const rig = RIGS[String(d.id)];
+      if (rig){
+        g.appendChild(buildRig(String(d.id), rig,
+          { width: Math.round(width * 0.34), phase, clip: 'idle' }));
+      } else {
+        const gi = document.createElement('img');
+        gi.src = dragonArt(d.id);
+        gi.className = 'a-idle';
+        gi.style.setProperty('--ph', phase);
+        g.appendChild(gi);
+      }
       const spread = inside.length > 1 ? (n - (inside.length - 1) / 2) : 0;
       g.style.marginLeft = (spread * width * 0.20 + width * 0.02) + 'px';
-      g.style.marginTop = (-width * (0.26 + n * 0.03)) + 'px';
+      g.style.marginTop = (-width * (0.26 + n * 0.03) + (RIGS[String(d.id)] ? width * 0.10 : 0)) + 'px';
       g.style.zIndex = String(300 + n);
       el.appendChild(g);
     });

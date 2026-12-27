@@ -1,0 +1,177 @@
+{
+ "1000": {
+  "id": 1000,
+  "w": 250,
+  "h": 250,
+  "bbox": [
+   26,
+   9,
+   234,
+   245
+  ],
+  "cuts": [
+   89.2,
+   164.8
+  ],
+  "layers": {
+   "head": "1000_head.webp",
+   "torso": "1000_torso.webp",
+   "legs": "1000_legs.webp"
+  },
+  "joint": {
+   "head": 89.2,
+   "torso": 164.8,
+   "legs": 245
+  }
+ },
+ "1011": {
+  "id": 1011,
+  "w": 250,
+  "h": 250,
+  "bbox": [
+   0,
+   10,
+   250,
+   240
+  ],
+  "cuts": [
+   88.2,
+   161.8
+  ],
+  "layers": {
+   "head": "1011_head.webp",
+   "torso": "1011_torso.webp",
+   "legs": "1011_legs.webp"
+  },
+  "joint": {
+   "head": 88.2,
+   "torso": 161.8,
+   "legs": 240
+  }
+ },
+ "1012": {
+  "id": 1012,
+  "w": 250,
+  "h": 250,
+  "bbox": [
+   1,
+   19,
+   250,
+   231
+  ],
+  "cuts": [
+   91.1,
+   158.9
+  ],
+  "layers": {
+   "head": "1012_head.webp",
+   "torso": "1012_torso.webp",
+   "legs": "1012_legs.webp"
+  },
+  "joint": {
+   "head": 91.1,
+   "torso": 158.9,
+   "legs": 231
+  }
+ },
+ "1026": {
+  "id": 1026,
+  "w": 125,
+  "h": 125,
+  "bbox": [
+   0,
+   16,
+   125,
+   109
+  ],
+  "cuts": [
+   47.6,
+   77.4
+  ],
+  "layers": {
+   "head": "1026_head.webp",
+   "torso": "1026_torso.webp",
+   "legs": "1026_legs.webp"
+  },
+  "joint": {
+   "head": 47.6,
+   "torso": 77.4,
+   "legs": 109
+  }
+ },
+ "1031": {
+  "id": 1031,
+  "w": 250,
+  "h": 250,
+  "bbox": [
+   1,
+   0,
+   243,
+   250
+  ],
+  "cuts": [
+   85.0,
+   165.0
+  ],
+  "layers": {
+   "head": "1031_head.webp",
+   "torso": "1031_torso.webp",
+   "legs": "1031_legs.webp"
+  },
+  "joint": {
+   "head": 85.0,
+   "torso": 165.0,
+   "legs": 250
+  }
+ },
+ "1039": {
+  "id": 1039,
+  "w": 250,
+  "h": 250,
+  "bbox": [
+   0,
+   12,
+   250,
+   238
+  ],
+  "cuts": [
+   88.8,
+   161.2
+  ],
+  "layers": {
+   "head": "1039_head.webp",
+   "torso": "1039_torso.webp",
+   "legs": "1039_legs.webp"
+  },
+  "joint": {
+   "head": 88.8,
+   "torso": 161.2,
+   "legs": 238
+  }
+ },
+ "1045": {
+  "id": 1045,
+  "w": 250,
+  "h": 250,
+  "bbox": [
+   0,
+   6,
+   250,
+   243
+  ],
+  "cuts": [
+   86.6,
+   162.4
+  ],
+  "layers": {
+   "head": "1045_head.webp",
+   "torso": "1045_torso.webp",
+   "legs": "1045_legs.webp"
+  },
+  "joint": {
+   "head": 86.6,
+   "torso": 162.4,
+   "legs": 243
+  }
+ }
+}

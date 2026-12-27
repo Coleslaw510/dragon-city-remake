@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Dragon City — Rig test</title>
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="rig.css">
+<style>
+:root{--cream:#fffdf3;--gold:#f0b429;--brown:#6d4f22;--brown2:#9b7b47}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;color:var(--brown);
+  font:600 15px/1.35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  background:linear-gradient(#8ecbe9,#dceef9 55%,#f2f8fc)}
+.wrap{max-width:1040px;margin:0 auto;padding:14px 14px 30px}
+a.back{color:#4a7f9e;font:800 13px/1;text-decoration:none;margin-bottom:8px;display:inline-block}
+h1{font:800 21px/1.2;color:#4a7f9e;margin:0 0 4px}
+.sub{color:#7fa3b8;font-size:12px;margin-bottom:14px;max-width:760px}
+.panel{background:var(--cream);border:3px solid #eec26a;border-radius:20px;
+  box-shadow:0 10px 26px rgba(40,80,110,.18);padding:12px;margin-bottom:14px}
+.bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+button{appearance:none;border:2px solid #e6d3ac;border-radius:12px;
+  background:linear-gradient(#fffdf3,#f8edd9);color:#8a6636;
+  font:800 13px/1 -apple-system,sans-serif;padding:10px 12px;cursor:pointer}
+button.on{background:linear-gradient(#ffd968,#f0a92c);border-color:#d99a22;color:#fff;
+  text-shadow:0 1px 0 rgba(140,90,10,.45);box-shadow:0 2px 0 #cd901f}
+.stage{position:relative;height:300px;overflow:hidden;
+  background:radial-gradient(78% 70% at 50% 68%,#7fcf9b,#4f9c72 66%,#39785a)}
+.stage img.hab{position:absolute;left:50%;bottom:-18px;width:360px;transform:translateX(-50%);
+  filter:drop-shadow(0 14px 16px rgba(10,40,20,.35))}
+.stage .slot{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);
+  filter:drop-shadow(0 10px 10px rgba(20,50,40,.4))}
+.stage .label{position:absolute;left:12px;top:10px;font:800 13px/1;color:#fff;
+  background:rgba(30,70,50,.5);padding:5px 10px;border-radius:99px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.side{background:linear-gradient(#fffdf3,#f7ecd9);border:2px solid #eccf95;border-radius:14px;
+  padding:8px;text-align:center}
+.side h3{margin:0 0 6px;font:800 12px/1;color:#8a6636}
+.side .box{height:170px;display:grid;place-items:center;position:relative;
+  background:radial-gradient(closest-side,#e8f3e2,#f7f2e4);border-radius:10px}
+.side p{margin:6px 0 0;font-size:11px;color:#a8895a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.card{border:2px solid #eccf95;border-radius:14px;background:linear-gradient(#fffdf3,#fbf0dc);
+  padding:8px 6px;text-align:center;box-shadow:0 2px 5px rgba(120,80,20,.13);cursor:pointer}
+.card .box{height:96px;display:grid;place-items:center}
+.card b{display:block;font:800 10px/1.2;color:#5d4420;margin-top:4px}
+.card i{display:block;font:800 9px/1;color:#b08b4e;margin-top:2px}
+.tip{color:#7fa3b8;font-size:12px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← back to the island</a>
+  <h1>Rig test</h1>
+  <div class="sub">The finished painting cut into head, torso and legs bands along its own silhouette,
+    each band weighted with a soft ramp across the cut so it can rotate about its joint without a seam.
+    Same clips as the lab, but now the body articulates instead of the picture scaling.</div>
+
+  <div class="panel">
+    <div class="bar" id="clips"></div>
+    <div class="bar" style="margin-top:9px">
+      <button id="food">Feed</button><button id="cheer">Level up</button>
+      <button id="night">Night</button><button id="walkBtn">Walk</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="stage">
+      <img class="hab" src="art/hab/0024_habitat_plant_c_1.webp" alt="">
+      <div class="slot" id="hero"></div>
+      <div class="label" id="heroLabel">Terra Dragon · idle</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="compare">
+      <div class="side"><h3>Tier A — whole picture</h3><div class="box" id="cmpA"></div>
+        <p>breathes, but nothing moves independently</p></div>
+      <div class="side"><h3>Cutout rig</h3><div class="box" id="cmpB"></div>
+        <p>neck settles, ribcage swells, hips lift</p></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="grid" id="grid"></div>
+    <div class="tip">Tap a dragon to cycle its clip. These are the dragons baked so far.</div>
+  </div>
+</div>
+<script type="module">
+import { buildRig, playRig, setSpeed } from './rig.js';
+const $ = s => document.querySelector(s);
+const PACK = await fetch('pack.json').then(r => r.json());
+const RIGS = await fetch('art/rig/rig.json').then(r => r.json());
+const CLIPS = ['idle', 'walk', 'eat', 'sleep', 'cheer', 'work'];
+const name = id => PACK.dragons.find(d => d.id === +id)?.name || 'Dragon';
+let clip = 'idle', speed = 1, heroId = '1011';
+
+const hero = $('#hero');
+function mountHero(){
+  hero.innerHTML = '';
+  const r = RIGS[heroId];
+  hero.appendChild(buildRig(heroId, r, { width: 150, phase: '-0.6s', clip }));
+  $('#heroLabel').textContent = `${name(heroId)} · ${clip}`;
+}
+function applyAll(){
+  for (const el of document.querySelectorAll('.rig')) playRig(el, clip);
+  setSpeed(document, speed);
+  document.querySelectorAll('.rig .band').forEach(b => b.style.animationDuration = (3.6 / speed) + 's');
+  $('#heroLabel').textContent = `${name(heroId)} · ${clip}`;
+}
+$('#clips').innerHTML = CLIPS.map(c => `<button data-clip="${c}" class="${c === clip ? 'on' : ''}">${c}</button>`).join('');
+$('#clips').addEventListener('click', e => {
+  const b = e.target.closest('[data-clip]'); if (!b) return;
+  clip = b.dataset.clip;
+  document.querySelectorAll('#clips button').forEach(x => x.classList.toggle('on', x.dataset.clip === clip));
+  applyAll();
+});
+function oneShot(c, back = 'idle', ms = 1600){
+  for (const el of document.querySelectorAll('.rig')) playRig(el, c);
+  $('#heroLabel').textContent = `${name(heroId)} · ${c}`;
+  setTimeout(() => applyAll(), ms / speed);
+}
+$('#food').addEventListener('click', () => oneShot('eat', 'idle', 1500));
+$('#cheer').addEventListener('click', () => oneShot('cheer', 'idle', 1400));
+$('#walkBtn').addEventListener('click', () => oneShot('walk', clip, 2200));
+$('#night').addEventListener('click', () => {
+  clip = clip === 'sleep' ? 'idle' : 'sleep';
+  document.querySelectorAll('#clips button').forEach(x => x.classList.toggle('on', x.dataset.clip === clip));
+  applyAll();
+});
+
+// side by side: the flat art on the left, the rig on the right
+const flat = document.createElement('img');
+flat.src = `art/dragons/${heroId}.webp`;
+flat.className = 'a-idle';
+flat.style.width = '150px';
+flat.style.setProperty('--ph', '-0.6s');
+$('#cmpA').appendChild(flat);
+$('#cmpB').appendChild(buildRig(heroId, RIGS[heroId], { width: 150, phase: '-0.6s', clip }));
+
+$('#grid').innerHTML = Object.keys(RIGS).map(id =>
+  `<div class="card" data-id="${id}"><div class="box"></div><b>${name(id)}</b><i>idle</i></div>`).join('');
+document.querySelectorAll('#grid .card').forEach((card, i) => {
+  const id = card.dataset.id;
+  const box = card.querySelector('.box');
+  const rig = buildRig(id, RIGS[id], { width: 92, phase: (-(i * .9)).toFixed(2) + 's', clip: CLIPS[i % CLIPS.length] });
+  box.appendChild(rig);
+  card.querySelector('i').textContent = CLIPS[i % CLIPS.length];
+  card.addEventListener('click', () => {
+    const cur = rig.dataset.clip;
+    const next = CLIPS[(CLIPS.indexOf(cur) + 1) % CLIPS.length];
+    playRig(rig, next);
+    card.querySelector('i').textContent = next;
+  });
+  card.addEventListener('dblclick', () => { heroId = id; mountHero(); applyAll(); });
+});
+
+mountHero();
+applyAll();
+</script>
+</body>
+</html>

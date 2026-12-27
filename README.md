@@ -31,9 +31,17 @@ length) and `--ph` (phase offset), so a dozen dragons on the island never move i
 `lab.html` is a playground for it — pick a clip, drag the speed, tap any dragon to cycle its clip, and
 use Feed / Night / Level up to fire one-shot clips on the big one.
 
-This is tier A: procedural motion on the real art, which covers every dragon. The dump also contains
-rigged animation for a few dragons (a 96-layer puppet for Terra with a custom-compressed timeline, and
-a Spine 3.8 skeleton for Flaming Rock), which is tier B, and the Flash archive is tier C.
+This is tier A: procedural motion on the real art, which covers every dragon.
+
+`rig.html` is the tier B test. Each painting is cut along its own silhouette into head, torso and legs
+bands (`pack/rig_bake.py`), with a complementary ramp across each cut so a band can rotate about its
+joint without a seam. `rig.js` stacks the bands and `rig.css` drives them with per-band keyframes,
+pivoting the neck at `--j1` and the hips at `--j2` — both derived from the silhouette, so one clip set
+works for every dragon. Dragons with a baked rig use it on the island; the rest fall back to tier A.
+
+The dump also contains the game's own puppet data for every dragon (a per-stage `_HD_tweened_dxt5.zip`
+with a 96-layer atlas and a custom-compressed `.bin` timeline, plus a Spine 3.8 skeleton for Flaming
+Rock), which is tier C — the format is not documented and the payload is not zlib.
 
 ## Running it
 

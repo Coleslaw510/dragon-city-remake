@@ -1,0 +1,65 @@
+/* Cutout rig bands. --j1 is the neck joint, --j2 the hip joint, both as a share of
+   the painting's height, so the same clips work for every dragon. */
+
+.rig{position:relative;display:block;line-height:0}
+.rig .band{position:absolute;left:0;top:0;right:0;bottom:0;width:100%;height:100%;
+  animation-duration:var(--dur,3.6s);animation-delay:var(--ph,0s);
+  animation-iteration-count:infinite;animation-timing-function:ease-in-out;
+  animation-fill-mode:both;will-change:transform}
+.rig .band img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.b-head{transform-origin:50% var(--j1,34%)}
+.b-torso{transform-origin:50% 100%}
+.b-legs{transform-origin:50% var(--j2,66%)}
+
+/* idle: the neck settles, the ribcage swells, the feet stay planted */
+@keyframes h-idle{0%,100%{transform:rotate(0deg) translateY(0)}45%{transform:rotate(-1.7deg) translateY(-.5%)}}
+@keyframes t-idle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,1.022)}}
+@keyframes l-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-.35%)}}
+
+/* walk: head bobs opposite the hips, hips lift, feet swing */
+@keyframes h-walk{0%,100%{transform:rotate(-1deg) translateY(0)}30%{transform:rotate(2deg) translateY(-1%)}60%{transform:rotate(-2deg) translateY(.4%)}}
+@keyframes t-walk{0%,100%{transform:scale(1.02,.985) translateY(0)}30%{transform:scale(.99,1.03) translateY(-1.2%)}65%{transform:scale(1.01,.99)}}
+@keyframes l-walk{0%,100%{transform:rotate(4deg) translateY(0)}30%{transform:rotate(-5deg) translateY(-1.5%)}65%{transform:rotate(2deg) translateY(.3%)}}
+
+/* eat: the neck drops into the ground and chomps */
+@keyframes h-eat{0%,100%{transform:rotate(0deg)}20%{transform:rotate(7deg) translateY(1.4%)}36%{transform:rotate(4deg)}56%{transform:rotate(9deg) translateY(1.8%)}74%{transform:rotate(3.5deg)}}
+@keyframes t-eat{0%,100%{transform:scale(1,1)}30%{transform:scale(1.01,.985)}60%{transform:scale(1.008,.99)}}
+@keyframes l-eat{0%,100%{transform:none}50%{transform:translateY(.4%)}}
+
+/* sleep: slow deep breath, head low */
+@keyframes h-sleep{0%,100%{transform:rotate(-4.5deg) translateY(.8%)}50%{transform:rotate(-4.5deg) translateY(1.4%)}}
+@keyframes t-sleep{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,1.045)}}
+@keyframes l-sleep{0%,100%{transform:none}50%{transform:scale(1.005,1.01)}}
+
+/* cheer: two hops, head up, body stretched */
+@keyframes h-cheer{0%,100%{transform:rotate(0deg) translateY(0)}18%{transform:rotate(-6deg) translateY(-3%)}40%{transform:rotate(0deg)}60%{transform:rotate(-5deg) translateY(-2.5%)}82%{transform:rotate(0deg)}}
+@keyframes t-cheer{0%,100%{transform:scale(1,1) translateY(0)}18%{transform:scale(.98,1.04) translateY(-3%)}40%{transform:scale(1.02,.98)}60%{transform:scale(.99,1.03) translateY(-2%)}82%{transform:scale(1,1)}}
+@keyframes l-cheer{0%,100%{transform:translateY(0)}18%{transform:translateY(-4%) rotate(-4deg)}40%{transform:translateY(0)}60%{transform:translateY(-3%) rotate(3deg)}82%{transform:translateY(0)}}
+
+/* work: leans in, pushes, recovers */
+@keyframes h-work{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-5deg) translateY(-1%)}70%{transform:rotate(4deg) translateY(.8%)}}
+@keyframes t-work{0%,100%{transform:scale(1,1)}35%{transform:scale(1.015,1.01)}70%{transform:scale(.99,1.005)}}
+@keyframes l-work{0%,100%{transform:none}50%{transform:translateY(-.6%)}}
+
+.rig[data-clip="idle"] .b-head{animation-name:h-idle}
+.rig[data-clip="idle"] .b-torso{animation-name:t-idle}
+.rig[data-clip="idle"] .b-legs{animation-name:l-idle}
+.rig[data-clip="walk"] .b-head{animation-name:h-walk}
+.rig[data-clip="walk"] .b-torso{animation-name:t-walk}
+.rig[data-clip="walk"] .b-legs{animation-name:l-walk}
+.rig[data-clip="eat"] .b-head{animation-name:h-eat}
+.rig[data-clip="eat"] .b-torso{animation-name:t-eat}
+.rig[data-clip="eat"] .b-legs{animation-name:l-eat}
+.rig[data-clip="sleep"] .b-head{animation-name:h-sleep}
+.rig[data-clip="sleep"] .b-torso{animation-name:t-sleep}
+.rig[data-clip="sleep"] .b-legs{animation-name:l-sleep}
+.rig[data-clip="cheer"] .b-head{animation-name:h-cheer}
+.rig[data-clip="cheer"] .b-torso{animation-name:t-cheer}
+.rig[data-clip="cheer"] .b-legs{animation-name:l-cheer}
+.rig[data-clip="work"] .b-head{animation-name:h-work}
+.rig[data-clip="work"] .b-torso{animation-name:t-work}
+.rig[data-clip="work"] .b-legs{animation-name:l-work}
+
+@media (prefers-reduced-motion:reduce){
+  .rig .band{animation:none}
+}
