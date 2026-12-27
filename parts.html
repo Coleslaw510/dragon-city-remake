@@ -104,7 +104,7 @@ const PACK = await fetch('pack.json').then(r => r.json());
 const PARTS = await fetch('art/parts/parts.json').then(r => r.json());
 const RIGS = await fetch('art/rig/rig.json').then(r => r.json());
 const CLIPS = ['idle', 'walk', 'eat', 'sleep', 'cheer', 'work'];
-const name = id => PACK.dragons.find(d => d.id === +String(id).split('_')[0])?.name || 'Dragon';
+const name = id => PARTS[id]?.name || PACK.dragons.find(d => d.id === +String(id).split('_')[0])?.name || 'Dragon';
 let clip = 'idle', speed = 1, heroId = Object.keys(PARTS)[0];
 
 function mountHero(){
@@ -157,7 +157,9 @@ function renderGrid(q = ''){
     `<div class="card" data-id="${id}"><div class="box"></div><b>${name(id)}</b><i>idle</i></div>`).join('');
   document.querySelectorAll('#grid .card').forEach((card, i) => {
     const id = card.dataset.id;
-    const rig = buildParts(id, PARTS[id], { width: 92, phase: (-(i * .9)).toFixed(2) + 's',
+    const r = PARTS[id];
+    const w = Math.min(92, Math.round(92 * Math.min(1, r.h / r.w * 0.92)));
+    const rig = buildParts(id, r, { width: w, phase: (-(i * .9)).toFixed(2) + 's',
       clip: CLIPS[i % CLIPS.length] });
     card.querySelector('.box').appendChild(rig);
     card.querySelector('i').textContent = CLIPS[i % CLIPS.length];

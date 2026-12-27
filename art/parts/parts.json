@@ -274,7 +274,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Plant Dragon"
  },
  "1001_3": {
   "id": "1001_3",
@@ -421,7 +422,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Fire Bird Dragon"
  },
  "1002_3": {
   "id": "1002_3",
@@ -598,7 +600,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Mercurium Dragon"
  },
  "1003_3": {
   "id": "1003_3",
@@ -785,7 +788,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Gummy Dragon"
  },
  "1005_3": {
   "id": "1005_3",
@@ -1102,7 +1106,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Tropical Dragon"
  },
  "1006_3": {
   "id": "1006_3",
@@ -1319,7 +1324,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Zombie Dragon"
  },
  "1007_3": {
   "id": "1007_3",
@@ -1416,7 +1422,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Petroleum Dragon"
  },
  "1008_3": {
   "id": "1008_3",
@@ -1693,7 +1700,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Dandelion Dragon"
  },
  "1009_3": {
   "id": "1009_3",
@@ -1910,7 +1918,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Jade Dragon"
  },
  "1010_3": {
   "id": "1010_3",
@@ -2067,7 +2076,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Star Dragon"
  },
  "1011_3": {
   "id": "1011_3",
@@ -2344,7 +2354,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Earth Dragon"
  },
  "1012_3": {
   "id": "1012_3",
@@ -2551,7 +2562,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Flaming Rock Dragon"
  },
  "1014_3": {
   "id": "1014_3",
@@ -2728,7 +2740,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Cloud Dragon"
  },
  "1015_3": {
   "id": "1015_3",
@@ -2895,7 +2908,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Laser Dragon"
  },
  "1016_3": {
   "id": "1016_3",
@@ -3172,7 +3186,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Mud Dragon"
  },
  "1017_3": {
   "id": "1017_3",
@@ -3369,7 +3384,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Nenufar Dragon"
  },
  "1018_3": {
   "id": "1018_3",
@@ -3746,7 +3762,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Hedgehog Dragon"
  },
  "1019_3": {
   "id": "1019_3",
@@ -3923,7 +3940,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Icecube Dragon"
  },
  "1020_3": {
   "id": "1020_3",
@@ -4100,7 +4118,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Fire Dragon"
  },
  "1021_3": {
   "id": "1021_3",
@@ -4307,7 +4326,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Neon Dragon"
  },
  "1022_3": {
   "id": "1022_3",
@@ -4644,7 +4664,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Pearl Dragon"
  },
  "1024_3": {
   "id": "1024_3",
@@ -4801,7 +4822,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Medieval Dragon"
  },
  "1026_3": {
   "id": "1026_3",
@@ -5028,7 +5050,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Ice Dragon"
  },
  "1028_3": {
   "id": "1028_3",
@@ -5215,7 +5238,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Carnivore Dragon"
  },
  "1029_3": {
   "id": "1029_3",
@@ -5422,7 +5446,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Fluorescent Dragon"
  },
  "1031_3": {
   "id": "1031_3",
@@ -5639,7 +5664,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Electric Dragon"
  },
  "1032_3": {
   "id": "1032_3",
@@ -5866,7 +5892,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Battery Dragon"
  },
  "1039_3": {
   "id": "1039_3",
@@ -6073,7 +6100,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Metal Dragon"
  },
  "1040_3": {
   "id": "1040_3",
@@ -6250,7 +6278,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Dark Dragon"
  },
  "1041_3": {
   "id": "1041_3",
@@ -6427,7 +6456,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Legend Dragon"
  },
  "1042_3": {
   "id": "1042_3",
@@ -6624,7 +6654,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Vampire Dragon"
  },
  "1043_3": {
   "id": "1043_3",
@@ -6841,7 +6872,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Alpine Dragon"
  },
  "1045_3": {
   "id": "1045_3",
@@ -7068,7 +7100,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Vulcano Dragon"
  },
  "1046_3": {
   "id": "1046_3",
@@ -7225,7 +7258,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Blizzard Dragon"
  },
  "1047_3": {
   "id": "1047_3",
@@ -7332,7 +7366,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Rattlesnake Dragon"
  },
  "1048_3": {
   "id": "1048_3",
@@ -7489,7 +7524,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Gold Dragon"
  },
  "1049_3": {
   "id": "1049_3",
@@ -7656,7 +7692,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Soccer Dragon"
  },
  "1050_3": {
   "id": "1050_3",
@@ -7863,7 +7900,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Platinum Dragon"
  },
  "1051_3": {
   "id": "1051_3",
@@ -8010,7 +8048,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Pirate Dragon"
  },
  "1052_3": {
   "id": "1052_3",
@@ -8167,7 +8206,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Crystal Dragon"
  },
  "1053_3": {
   "id": "1053_3",
@@ -8274,7 +8314,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Wind Dragon"
  },
  "1054_3": {
   "id": "1054_3",
@@ -8461,7 +8502,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Mirror Dragon"
  },
  "1055_3": {
   "id": "1055_3",
@@ -8558,7 +8600,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Coral Dragon"
  },
  "1056_3": {
   "id": "1056_3",
@@ -8755,7 +8798,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Chili Dragon"
  },
  "1057_3": {
   "id": "1057_3",
@@ -8862,7 +8906,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Waterfall Dragon"
  },
  "1058_3": {
   "id": "1058_3",
@@ -9099,7 +9144,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Cactus Dragon"
  },
  "1059_3": {
   "id": "1059_3",
@@ -9376,7 +9422,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Storm Dragon"
  },
  "1060_3": {
   "id": "1060_3",
@@ -9573,7 +9620,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Icecream Dragon"
  },
  "1062_3": {
   "id": "1062_3",
@@ -9880,7 +9928,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Chameleon Dragon"
  },
  "1063_3": {
   "id": "1063_3",
@@ -10087,7 +10136,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Incandescent Dragon"
  },
  "1064_3": {
   "id": "1064_3",
@@ -10264,7 +10314,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Snowflake Dragon"
  },
  "1065_3": {
   "id": "1065_3",
@@ -10501,7 +10552,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Seashell Dragon"
  },
  "1066_3": {
   "id": "1066_3",
@@ -10718,7 +10770,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Moose Dragon"
  },
  "1067_3": {
   "id": "1067_3",
@@ -11015,7 +11068,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Dragonfly Dragon"
  },
  "1068_3": {
   "id": "1068_3",
@@ -11322,7 +11376,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Venom Dragon"
  },
  "1069_3": {
   "id": "1069_3",
@@ -11559,7 +11614,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Steampunk Dragon"
  },
  "1070_3": {
   "id": "1070_3",
@@ -11756,7 +11812,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Darkfire Dragon"
  },
  "1071_3": {
   "id": "1071_3",
@@ -12133,7 +12190,8 @@
     "jy": 1.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Butterfly Dragon"
  },
  "1073_3": {
   "id": "1073_3",
@@ -12300,7 +12358,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Earth Pure Dragon"
  },
  "1074_3": {
   "id": "1074_3",
@@ -12467,7 +12526,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Fire Pure Dragon"
  },
  "1075_3": {
   "id": "1075_3",
@@ -12594,7 +12654,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Water Pure Dragon"
  },
  "1076_3": {
   "id": "1076_3",
@@ -13041,7 +13102,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Plant Pure Dragon"
  },
  "1077_3": {
   "id": "1077_3",
@@ -13218,7 +13280,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Electric Pure Dragon"
  },
  "1078_3": {
   "id": "1078_3",
@@ -13425,7 +13488,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Ice Pure Dragon"
  },
  "1079_3": {
   "id": "1079_3",
@@ -13602,7 +13666,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Metal Pure Dragon"
  },
  "1080_3": {
   "id": "1080_3",
@@ -13809,7 +13874,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Dark Pure Dragon"
  },
  "1081_3": {
   "id": "1081_3",
@@ -14006,7 +14072,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Pure Dragon"
  },
  "1082_3": {
   "id": "1082_3",
@@ -14213,7 +14280,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Paladin Dragon"
  },
  "1083_3": {
   "id": "1083_3",
@@ -14400,7 +14468,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Fossil Dragon"
  },
  "1084_3": {
   "id": "1084_3",
@@ -14537,7 +14606,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Seahorse Dragon"
  },
  "1085_3": {
   "id": "1085_3",
@@ -14724,7 +14794,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Air Dragon"
  },
  "1086_3": {
   "id": "1086_3",
@@ -14901,7 +14972,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Bat Dragon"
  },
  "1087_3": {
   "id": "1087_3",
@@ -15078,7 +15150,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Aztec Dragon"
  },
  "1088_3": {
   "id": "1088_3",
@@ -15185,7 +15258,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Chinese Dragon"
  },
  "1089_3": {
   "id": "1089_3",
@@ -15522,7 +15596,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "King Dragon"
  },
  "1090_3": {
   "id": "1090_3",
@@ -15719,7 +15794,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Wizard Dragon"
  },
  "1091_3": {
   "id": "1091_3",
@@ -15886,7 +15962,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Twoheaded Dragon"
  },
  "1092_3": {
   "id": "1092_3",
@@ -16053,7 +16130,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Plankton Dragon"
  },
  "1093_3": {
   "id": "1093_3",
@@ -16210,7 +16288,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "American Dragon"
  },
  "1094_3": {
   "id": "1094_3",
@@ -16417,7 +16496,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Pumpkin Dragon"
  },
  "1095_3": {
   "id": "1095_3",
@@ -16604,7 +16684,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Viking Dragon"
  },
  "1096_3": {
   "id": "1096_3",
@@ -16951,7 +17032,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Jelly Dragon"
  },
  "1098_3": {
   "id": "1098_3",
@@ -17208,7 +17290,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Queen Dragon"
  },
  "1099_3": {
   "id": "1099_3",
@@ -17385,7 +17468,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Thanksgiving Dragon"
  },
  "1100_3": {
   "id": "1100_3",
@@ -17652,7 +17736,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Santa Dragon"
  },
  "1101_3": {
   "id": "1101_3",
@@ -17819,7 +17904,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Ghost Dragon"
  },
  "1102_3": {
   "id": "1102_3",
@@ -18006,7 +18092,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Deepforest Dragon"
  },
  "1105_3": {
   "id": "1105_3",
@@ -18203,7 +18290,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Aurora Dragon"
  },
  "1106_3": {
   "id": "1106_3",
@@ -18370,7 +18458,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Music Dragon"
  },
  "1107_3": {
   "id": "1107_3",
@@ -18717,7 +18806,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Block Dragon"
  },
  "1111_3": {
   "id": "1111_3",
@@ -18974,7 +19064,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Pharaoh Dragon"
  },
  "1112_3": {
   "id": "1112_3",
@@ -19101,7 +19192,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Paradise Dragon"
  },
  "1115_3": {
   "id": "1115_3",
@@ -19288,7 +19380,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Octopus Dragon"
  },
  "1117_3": {
   "id": "1117_3",
@@ -19535,7 +19628,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Carnival Dragon"
  },
  "1118_3": {
   "id": "1118_3",
@@ -19742,7 +19836,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Love Dragon"
  },
  "1120_3": {
   "id": "1120_3",
@@ -20069,7 +20164,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Trex Dragon"
  },
  "1121_3": {
   "id": "1121_3",
@@ -20326,7 +20422,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Brontosaurus Dragon"
  },
  "1123_3": {
   "id": "1123_3",
@@ -20543,7 +20640,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Mars Dragon"
  },
  "1126_3": {
   "id": "1126_3",
@@ -20740,7 +20838,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Emerald Dragon"
  },
  "1127_3": {
   "id": "1127_3",
@@ -21107,7 +21206,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "St Patricks Dragon"
  },
  "1130_3": {
   "id": "1130_3",
@@ -21454,7 +21554,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Lava Dragon"
  },
  "1133_3": {
   "id": "1133_3",
@@ -21641,7 +21742,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Sphynx Dragon"
  },
  "1134_3": {
   "id": "1134_3",
@@ -21828,7 +21930,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Mummy Dragon"
  },
  "1135_3": {
   "id": "1135_3",
@@ -22035,7 +22138,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Diamond Dragon"
  },
  "1140_3": {
   "id": "1140_3",
@@ -22252,7 +22356,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Angel Dragon"
  },
  "1141_3": {
   "id": "1141_3",
@@ -22419,7 +22524,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Lightning Dragon"
  },
  "1143_3": {
   "id": "1143_3",
@@ -22556,7 +22662,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Wurm Dragon"
  },
  "1147_3": {
   "id": "1147_3",
@@ -22813,7 +22920,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Glacial Dragon"
  },
  "1148_3": {
   "id": "1148_3",
@@ -23100,7 +23208,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Cerberus Dragon"
  },
  "1149_3": {
   "id": "1149_3",
@@ -23297,7 +23406,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Burning Dragon"
  },
  "1150_3": {
   "id": "1150_3",
@@ -23494,7 +23604,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Treasure Dragon"
  },
  "1151_3": {
   "id": "1151_3",
@@ -23691,7 +23802,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Granite Dragon"
  },
  "1152_3": {
   "id": "1152_3",
@@ -23888,7 +24000,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Boned Dragon"
  },
  "1153_3": {
   "id": "1153_3",
@@ -23995,7 +24108,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Wyvern Dragon"
  },
  "1154_3": {
   "id": "1154_3",
@@ -24392,7 +24506,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Carnivore Dragon"
  },
  "1155_3": {
   "id": "1155_3",
@@ -24579,7 +24694,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Poseydon Dragon"
  },
  "1156_3": {
   "id": "1156_3",
@@ -24796,7 +24912,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Hades Dragon"
  },
  "1157_3": {
   "id": "1157_3",
@@ -25273,7 +25390,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Atlas Dragon"
  },
  "1158_3": {
   "id": "1158_3",
@@ -25560,7 +25678,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Justice Dragon"
  },
  "1160_3": {
   "id": "1160_3",
@@ -25767,7 +25886,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Gaia Dragon"
  },
  "1161_3": {
   "id": "1161_3",
@@ -25954,7 +26074,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Luminiscent Dragon"
  },
  "1162_3": {
   "id": "1162_3",
@@ -26281,7 +26402,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Rainbow Dragon"
  },
  "1170_3": {
   "id": "1170_3",
@@ -26548,7 +26670,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Droconos Dragon"
  },
  "1177_3": {
   "id": "1177_3",
@@ -26745,7 +26868,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Hammer Dragon"
  },
  "1184_3": {
   "id": "1184_3",
@@ -27292,7 +27416,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Odin Dragon"
  },
  "1185_3": {
   "id": "1185_3",
@@ -27679,7 +27804,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Fallenangel Dragon"
  },
  "1188_3": {
   "id": "1188_3",
@@ -28016,7 +28142,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Elfic Dragon"
  },
  "1190_3": {
   "id": "1190_3",
@@ -28323,7 +28450,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Tesla Dragon"
  },
  "1193_3": {
   "id": "1193_3",
@@ -28640,7 +28768,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Darkstone Dragon"
  },
  "1194_3": {
   "id": "1194_3",
@@ -28887,7 +29016,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Whiteknight Dragon"
  },
  "1195_3": {
   "id": "1195_3",
@@ -29174,7 +29304,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Blackknight Dragon"
  },
  "1199_3": {
   "id": "1199_3",
@@ -29541,7 +29672,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Kryptonite Dragon"
  },
  "1201_3": {
   "id": "1201_3",
@@ -29988,7 +30120,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Bluefire Dragon"
  },
  "1221_3": {
   "id": "1221_3",
@@ -30235,7 +30368,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Master Dragon"
  },
  "1223_3": {
   "id": "1223_3",
@@ -30572,7 +30706,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Chimera Dragon"
  },
  "1226_3": {
   "id": "1226_3",
@@ -30909,7 +31044,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Cat Dragon"
  },
  "1232_3": {
   "id": "1232_3",
@@ -31216,7 +31352,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Mayanpriest Dragon"
  },
  "1260_3": {
   "id": "1260_3",
@@ -31443,7 +31580,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Chobby Dragon"
  },
  "1269_3": {
   "id": "1269_3",
@@ -31680,7 +31818,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Peace Dragon"
  },
  "1273_3": {
   "id": "1273_3",
@@ -31947,7 +32086,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Twister Dragon"
  },
  "1285_3": {
   "id": "1285_3",
@@ -32354,7 +32494,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Rockstar Dragon"
  },
  "1287_3": {
   "id": "1287_3",
@@ -32701,7 +32842,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Halloween Dragon"
  },
  "1288_3": {
   "id": "1288_3",
@@ -33168,7 +33310,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Animation Dragon"
  },
  "1289_3": {
   "id": "1289_3",
@@ -33415,7 +33558,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Imugi Dragon"
  },
  "1291_3": {
   "id": "1291_3",
@@ -33772,7 +33916,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Oni Dragon"
  },
  "1294_3": {
   "id": "1294_3",
@@ -34119,7 +34264,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Quartz Dragon"
  },
  "1296_3": {
   "id": "1296_3",
@@ -34396,7 +34542,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Sunset Dragon"
  },
  "1300_3": {
   "id": "1300_3",
@@ -34683,7 +34830,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Middleearth Dragon"
  },
  "1304_3": {
   "id": "1304_3",
@@ -35110,7 +35258,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Hawaiian Dragon"
  },
  "1319_3": {
   "id": "1319_3",
@@ -35437,7 +35586,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Basilicus Dragon"
  },
  "1325_3": {
   "id": "1325_3",
@@ -35734,7 +35884,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Earthday Dragon"
  },
  "1336_3": {
   "id": "1336_3",
@@ -36121,7 +36272,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Godzilla Dragon"
  },
  "1337_3": {
   "id": "1337_3",
@@ -36498,7 +36650,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Acoustic Dragon"
  },
  "1341_3": {
   "id": "1341_3",
@@ -36865,7 +37018,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Chesire Cat Dragon"
  },
  "1362_3": {
   "id": "1362_3",
@@ -37172,7 +37326,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Pele Dragon"
  },
  "1363_3": {
   "id": "1363_3",
@@ -37559,7 +37714,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Neymar Dragon"
  },
  "1367_3": {
   "id": "1367_3",
@@ -37906,7 +38062,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Iniesta Dragon"
  },
  "1369_3": {
   "id": "1369_3",
@@ -38423,7 +38580,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Zidane Dragon"
  },
  "1371_3": {
   "id": "1371_3",
@@ -38870,7 +39028,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Rapunzel Dragon"
  },
  "1372_3": {
   "id": "1372_3",
@@ -39287,7 +39446,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Littleredridinghood Dragon"
  },
  "1376_3": {
   "id": "1376_3",
@@ -39454,7 +39614,8 @@
     "jy": 0.0,
     "ground": true
    }
-  ]
+  ],
+  "name": "Koreansoccer Dragon"
  },
  "1387_3": {
   "id": "1387_3",
@@ -40021,7 +40182,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Hanselgretel Dragon"
  },
  "1414_3": {
   "id": "1414_3",
@@ -40478,7 +40640,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Citadel Dragon"
  },
  "1416_3": {
   "id": "1416_3",
@@ -41015,7 +41178,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Darkjaws Dragon"
  },
  "1419_3": {
   "id": "1419_3",
@@ -41392,7 +41556,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Godfather Dragon"
  },
  "1444_3": {
   "id": "1444_3",
@@ -41759,7 +41924,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Naughty Dragon"
  },
  "1454_3": {
   "id": "1454_3",
@@ -42166,7 +42332,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Celtic Dragon"
  },
  "1480_3": {
   "id": "1480_3",
@@ -42613,7 +42780,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Dejavu Dragon"
  },
  "1487_3": {
   "id": "1487_3",
@@ -42940,7 +43108,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Darklord Dragon"
  },
  "1488_3": {
   "id": "1488_3",
@@ -43417,7 +43586,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Titan Dragon"
  },
  "1513_3": {
   "id": "1513_3",
@@ -43874,7 +44044,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Pire Dragon"
  },
  "1538_3": {
   "id": "1538_3",
@@ -44391,7 +44562,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Mace Dragon"
  },
  "1551_3": {
   "id": "1551_3",
@@ -44618,7 +44790,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Oldgeneral Dragon"
  },
  "1556_3": {
   "id": "1556_3",
@@ -45115,7 +45288,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Goldenhand Dragon"
  },
  "1557_3": {
   "id": "1557_3",
@@ -45542,7 +45716,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Cruel Dragon"
  },
  "1566_3": {
   "id": "1566_3",
@@ -45809,7 +45984,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Bluealien Dragon"
  },
  "1572_3": {
   "id": "1572_3",
@@ -46186,7 +46362,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Sackman Dragon"
  },
  "1573_3": {
   "id": "1573_3",
@@ -46713,7 +46890,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Jason Dragon"
  },
  "1576_3": {
   "id": "1576_3",
@@ -47340,7 +47518,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Massif Dragon"
  },
  "1609_3": {
   "id": "1609_3",
@@ -47787,7 +47966,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Lightspeed Dragon"
  },
  "1655_3": {
   "id": "1655_3",
@@ -48414,7 +48594,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Lady Dragon"
  },
  "1657_3": {
   "id": "1657_3",
@@ -48881,7 +49062,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Wrecking Dragon"
  },
  "1688_3": {
   "id": "1688_3",
@@ -49438,7 +49620,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Thepanther Dragon"
  },
  "1730_3": {
   "id": "1730_3",
@@ -49955,7 +50138,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Delirious Dragon"
  },
  "1752_3": {
   "id": "1752_3",
@@ -50372,7 +50556,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Royalphoenix Dragon"
  },
  "1767_3": {
   "id": "1767_3",
@@ -50989,7 +51174,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Millennial Dragon"
  },
  "1779_3": {
   "id": "1779_3",
@@ -51476,7 +51662,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Shawmar Dragon"
  },
  "1788_3": {
   "id": "1788_3",
@@ -51963,7 +52150,8 @@
     "jy": 0.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Pullgux Dragon"
  },
  "1883_3": {
   "id": "1883_3",
@@ -52560,7 +52748,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Hoodinivanoss Dragon"
  },
  "2192_3": {
   "id": "2192_3",
@@ -53147,7 +53336,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Football Dragon"
  },
  "2332_3": {
   "id": "2332_3",
@@ -53754,7 +53944,8 @@
     "jy": 1.0,
     "ground": false
    }
-  ]
+  ],
+  "name": "Arcticwind Dragon"
  },
  "{'translateX': 0, 'translateY': 0, 'scaleX': {'epsilons': 65536}, 'scaleY': {'epsilons': 65536}}": {
   "id": {
