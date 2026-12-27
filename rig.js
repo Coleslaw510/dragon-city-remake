@@ -2,7 +2,6 @@
    Each band is a full-canvas layer with a feathered edge, so it can rotate about
    its joint without a seam. Clips are transform-only, driven by --dur and --ph. */
 
-export const BANDS = ['head', 'torso', 'legs'];
 
 export function buildRig(id, rig, opts = {}) {
   const root = document.createElement('div');

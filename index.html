@@ -156,7 +156,7 @@ html,body{margin:0;height:100%;overflow:hidden;color:var(--brown);
 <div id="toast"></div>
 <div id="splash"><div><b>DRAGON CITY</b><i id="splashMsg">loading island…</i><div class="bar2"><s id="splashBar"></s></div></div></div>
 <script type="module">
-import { buildRig } from './rig.js';
+import { buildRig, playRig } from './rig.js';
 const $ = s => document.querySelector(s);
 const SAVE = 'dc.island.v1';
 const NEED = lvl => Math.round(60 * Math.pow(lvl, 1.45));
@@ -572,13 +572,6 @@ renderWorld(); fit(); refresh();
 const q = new URLSearchParams(location.search).get('open');
 if (q) openSheet(q, 0);
 setInterval(tick, 1000);
-setTimeout(() => { $('#splashBar').style.width = '100%'; }, 120);
-setTimeout(() => { const sp = $('#splash'); sp.classList.add('gone'); sp.style.display = 'none'; }, 420);
-</script>
-</body>
-</html>
-import { buildRig, playRig } from './rig.js';
-
 /* dragons take a stroll now and then: walk out, look around, walk back */
 function stroll(g){
   if (g.dataset.roam) return;
@@ -595,12 +588,16 @@ function stroll(g){
     playRig(rig, 'idle');
     setTimeout(() => { playRig(rig, 'walk'); g.style.transform = pose(0, 0, -dir); }, 1000);
   }, 2500);
-  setTimeout(() => {
-    playRig(rig, 'idle'); g.style.transform = pose(0, 0, -dir); delete g.dataset.roam;
-  }, 5000);
+  setTimeout(() => { playRig(rig, 'idle'); delete g.dataset.roam; }, 6000);
 }
 setInterval(() => {
   const free = [...document.querySelectorAll('.drag')]
     .filter(g => g.querySelector('.rig') && !g.dataset.roam);
   if (free.length) stroll(free[Math.floor(Math.random() * free.length)]);
 }, 6000);
+
+setTimeout(() => { $('#splashBar').style.width = '100%'; }, 120);
+setTimeout(() => { const sp = $('#splash'); sp.classList.add('gone'); sp.style.display = 'none'; }, 420);
+</script>
+</body>
+</html>
