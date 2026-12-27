@@ -1,0 +1,82 @@
+/* Part rig clips. Each part is its own element with its pivot set from the SWF
+   placement, so a clip only has to say how that joint moves. */
+
+.parts{position:relative;display:block;line-height:0}
+.parts .pt{position:absolute;animation-duration:var(--dur,3.2s);animation-delay:var(--ph,0s);
+  animation-iteration-count:infinite;animation-timing-function:ease-in-out;
+  animation-fill-mode:both;will-change:transform}
+.parts .pt img{width:100%;height:100%;display:block;pointer-events:none}
+.parts[data-clip="walk"]{animation:p-hop .9s ease-in-out infinite}
+@keyframes p-hop{0%,100%{transform:translateY(0)}38%{transform:translateY(-2.6%)}66%{transform:translateY(.5%)}}
+
+/* idle: the chest rises, the neck settles, the wings breathe */
+@keyframes p-body-idle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.018)}}
+@keyframes p-head-idle{0%,100%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(-1.4deg) translateY(-.6%)}}
+@keyframes p-wing-idle{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-1.2deg) scale(1.01,1)}}
+@keyframes p-leg-idle{0%,100%{transform:none}}
+@keyframes p-tail-idle{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2.2deg)}}
+
+/* walk: the legs take turns, the body rises over the planted foot */
+@keyframes p-leg-walk{0%,100%{transform:rotate(2.4deg) translateY(-.6%)}45%{transform:rotate(-2.8deg) translateY(.6%)}}
+@keyframes p-tail-walk{0%,100%{transform:rotate(-1.6deg)}45%{transform:rotate(2.4deg)}}
+@keyframes p-body-walk{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-1.1%) scale(1.004,1.004)}60%{transform:translateY(.3%) scale(1.002,.996)}}
+@keyframes p-head-walk{0%,100%{transform:rotate(-1deg) translateY(.4%)}30%{transform:rotate(1.6deg) translateY(-.4%)}60%{transform:rotate(-1.4deg)}}
+@keyframes p-wing-walk{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-2.5deg)}}
+
+/* eat: the neck drops to the ground and the head bobs */
+@keyframes p-head-eat{0%,100%{transform:rotate(0deg)}22%{transform:rotate(9deg) translateY(1.6%)}40%{transform:rotate(4deg) translateY(.6%)}58%{transform:rotate(10deg) translateY(1.8%)}76%{transform:rotate(4deg)}}
+@keyframes p-body-eat{0%,100%{transform:none}40%{transform:scale(1.004,.994)}70%{transform:scale(1.002,.997)}}
+@keyframes p-wing-eat{0%,100%{transform:none}50%{transform:rotate(1.5deg)}}
+@keyframes p-tail-eat{0%,100%{transform:none}60%{transform:rotate(-1.4deg)}}
+
+/* sleep: a slow deep breath with the head low */
+@keyframes p-head-sleep{0%,100%{transform:rotate(-4deg) translateY(1%)}50%{transform:rotate(-4deg) translateY(1.6%)}}
+@keyframes p-body-sleep{0%,100%{transform:scale(1,1)}50%{transform:scale(1.014,1.03)}}
+@keyframes p-wing-sleep{0%,100%{transform:rotate(-2deg) scale(.99,1)}50%{transform:rotate(-2.4deg) scale(1,1.01)}}
+@keyframes p-tail-sleep{0%,100%{transform:rotate(1.6deg)}50%{transform:rotate(2.4deg)}}
+
+/* cheer: two hops */
+@keyframes p-body-cheer{0%,100%{transform:translateY(0)}16%{transform:translateY(-3.4%)}38%{transform:translateY(0)}58%{transform:translateY(-2.8%)}80%{transform:translateY(0)}}
+@keyframes p-head-cheer{0%,100%{transform:rotate(0deg)}16%{transform:rotate(-6deg) translateY(-1%)}38%{transform:rotate(0deg)}58%{transform:rotate(-5deg)}80%{transform:rotate(0deg)}}
+@keyframes p-wing-cheer{0%,100%{transform:rotate(0deg)}16%{transform:rotate(-9deg)}38%{transform:rotate(2deg)}58%{transform:rotate(-8deg)}80%{transform:rotate(0deg)}}
+@keyframes p-leg-cheer{0%,100%{transform:none}16%{transform:translateY(-2%) rotate(-3deg)}38%{transform:none}58%{transform:translateY(-2%) rotate(3deg)}80%{transform:none}}
+@keyframes p-tail-cheer{0%,100%{transform:rotate(0deg)}16%{transform:rotate(-5deg)}38%{transform:rotate(1deg)}58%{transform:rotate(-4deg)}80%{transform:rotate(0deg)}}
+
+/* work: leans in, pushes, recovers */
+@keyframes p-body-work{0%,100%{transform:rotate(0deg)}35%{transform:rotate(1.2deg) translateY(.4%)}70%{transform:rotate(-.8deg)}}
+@keyframes p-head-work{0%,100%{transform:rotate(0deg)}35%{transform:rotate(4deg) translateY(.8%)}70%{transform:rotate(-2deg)}}
+@keyframes p-wing-work{0%,100%{transform:none}50%{transform:rotate(3deg)}}
+@keyframes p-leg-work{0%,100%{transform:none}50%{transform:rotate(-2deg)}}
+
+.parts[data-clip="idle"] .r-body{animation-name:p-body-idle}
+.parts[data-clip="idle"] .r-head{animation-name:p-head-idle}
+.parts[data-clip="idle"] .r-wing{animation-name:p-wing-idle}
+.parts[data-clip="idle"] .r-leg{animation-name:p-leg-idle}
+.parts[data-clip="idle"] .r-tail{animation-name:p-tail-idle}
+.parts[data-clip="walk"] .r-body{animation-name:p-body-walk}
+.parts[data-clip="walk"] .r-head{animation-name:p-head-walk}
+.parts[data-clip="walk"] .r-wing{animation-name:p-wing-walk}
+.parts[data-clip="walk"] .r-leg{animation-name:p-leg-walk}
+.parts[data-clip="walk"] .r-tail{animation-name:p-tail-walk}
+.parts[data-clip="walk"] .leg1{animation-direction:reverse}
+.parts[data-clip="eat"] .r-head{animation-name:p-head-eat}
+.parts[data-clip="eat"] .r-body{animation-name:p-body-eat}
+.parts[data-clip="eat"] .r-wing{animation-name:p-wing-eat}
+.parts[data-clip="eat"] .r-tail{animation-name:p-tail-eat}
+.parts[data-clip="sleep"] .r-head{animation-name:p-head-sleep}
+.parts[data-clip="sleep"] .r-body{animation-name:p-body-sleep}
+.parts[data-clip="sleep"] .r-wing{animation-name:p-wing-sleep}
+.parts[data-clip="sleep"] .r-tail{animation-name:p-tail-sleep}
+.parts[data-clip="cheer"] .r-body{animation-name:p-body-cheer}
+.parts[data-clip="cheer"] .r-head{animation-name:p-head-cheer}
+.parts[data-clip="cheer"] .r-wing{animation-name:p-wing-cheer}
+.parts[data-clip="cheer"] .r-leg{animation-name:p-leg-cheer}
+.parts[data-clip="cheer"] .r-tail{animation-name:p-tail-cheer}
+.parts[data-clip="work"] .r-body{animation-name:p-body-work}
+.parts[data-clip="work"] .r-head{animation-name:p-head-work}
+.parts[data-clip="work"] .r-wing{animation-name:p-wing-work}
+.parts[data-clip="work"] .r-leg{animation-name:p-leg-work}
+
+@media (prefers-reduced-motion:reduce){
+  .parts .pt{animation:none}
+}

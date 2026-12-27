@@ -6,6 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-store">
 <link rel="stylesheet" href="anim.css">
 <link rel="stylesheet" href="rig.css">
+<link rel="stylesheet" href="parts.css">
 <title>Dragon City — Island</title>
 <style>
 :root{
@@ -157,6 +158,7 @@ html,body{margin:0;height:100%;overflow:hidden;color:var(--brown);
 <div id="splash"><div><b>DRAGON CITY</b><i id="splashMsg">loading island…</i><div class="bar2"><s id="splashBar"></s></div></div></div>
 <script type="module">
 import { buildRig, playRig } from './rig.js';
+import { buildParts } from './parts.js';
 const $ = s => document.querySelector(s);
 const SAVE = 'dc.island.v1';
 const NEED = lvl => Math.round(60 * Math.pow(lvl, 1.45));
@@ -165,6 +167,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 const PACK = await fetch('pack.json').then(r => r.json());
 const RIGS = await fetch('art/rig/rig.json').then(r => r.json());
+const PARTS = await fetch('art/parts/parts.json').then(r => r.json());
 const DR = new Map(PACK.dragons.map(d => [d.id, d]));
 const HABS = new Map(PACK.habitats.map(h => [h.id, h]));
 const EL_ICON = {p:'nature',e:'terra',f:'flame',w:'sea',i:'ice',el:'electric',
@@ -258,7 +261,11 @@ function renderWorld(){
       g.style.width = (width * 0.34) + 'px';
       const phase = (-(n * 1.7 + Math.random() * 0.8)).toFixed(2) + 's';
       const rig = RIGS[String(d.id)];
-      if (rig){
+      const parts = PARTS[String(d.id) + '_' + (d.stage ?? 3)];
+      if (parts){
+        g.appendChild(buildParts(String(d.id), parts,
+          { width: Math.round(width * 0.36), phase, clip: 'idle' }));
+      } else if (rig){
         g.appendChild(buildRig(String(d.id), rig,
           { width: Math.round(width * 0.34), phase, clip: 'idle' }));
       } else {
@@ -572,32 +579,7 @@ renderWorld(); fit(); refresh();
 const q = new URLSearchParams(location.search).get('open');
 if (q) openSheet(q, 0);
 setInterval(tick, 1000);
-/* dragons take a stroll now and then: walk out, look around, walk back */
-function stroll(g){
-  if (g.dataset.roam) return;
-  const rig = g.querySelector('.rig');
-  if (!rig) return;
-  g.dataset.roam = '1';
-  const dir = Math.random() < 0.5 ? -1 : 1;
-  const dist = Math.round(g.offsetWidth * (0.8 + Math.random() * 1.1));
-  const pose = (dx, dy, f) =>
-    `translate(-50%,-100%) translate(${dx}px,${dy}px) scaleX(${f})`;
-  g.style.transform = pose(dir * dist, Math.abs(dist) * 0.2, dir);
-  playRig(rig, 'walk');
-  setTimeout(() => {
-    playRig(rig, 'idle');
-    setTimeout(() => { playRig(rig, 'walk'); g.style.transform = pose(0, 0, -dir); }, 1000);
-  }, 2500);
-  setTimeout(() => { playRig(rig, 'idle'); delete g.dataset.roam; }, 6000);
-}
-setInterval(() => {
-  const free = [...document.querySelectorAll('.drag')]
-    .filter(g => g.querySelector('.rig') && !g.dataset.roam);
-  if (free.length) stroll(free[Math.floor(Math.random() * free.length)]);
-}, 6000);
-
-setTimeout(() => { $('#splashBar').style.width = '100%'; }, 120);
-setTimeout(() => { const sp = $('#splash'); sp.classList.add('gone'); sp.style.display = 'none'; }, 420);
+setInterval(tick, 1000);
 </script>
 </body>
 </html>
