@@ -86,6 +86,12 @@ button.on{background:linear-gradient(#ffd968,#f0a92c);border-color:#d99a22;color
   </div>
 
   <div class="panel">
+    <div class="bar" style="margin-bottom:9px">
+      <input id="q" placeholder="search dragons" style="flex:1;min-width:180px;padding:9px 12px;
+        border:2px solid #e6d3ac;border-radius:12px;background:#fffdf3;color:#8a6636;
+        font:700 13px/1 -apple-system,sans-serif">
+      <span id="count" style="font-size:12px;color:#a8895a"></span>
+    </div>
     <div class="grid" id="grid"></div>
     <div class="tip">Tap a dragon to cycle its clip, double-tap to put it on the stage.</div>
   </div>
@@ -141,22 +147,31 @@ const base = String(heroId).split('_')[0];
 if (RIGS[base]) $('#cmpB').appendChild(buildRig(base, RIGS[base], { width: 150, phase: '-0.6s', clip }));
 $('#cmpC').appendChild(buildParts(heroId, PARTS[heroId], { width: 150, phase: '-0.6s', clip }));
 
-$('#grid').innerHTML = Object.keys(PARTS).map(id =>
-  `<div class="card" data-id="${id}"><div class="box"></div><b>${name(id)}</b><i>idle</i></div>`).join('');
-document.querySelectorAll('#grid .card').forEach((card, i) => {
-  const id = card.dataset.id;
-  const box = card.querySelector('.box');
-  const rig = buildParts(id, PARTS[id], { width: 92, phase: (-(i * .9)).toFixed(2) + 's', clip: CLIPS[i % CLIPS.length] });
-  box.appendChild(rig);
-  card.querySelector('i').textContent = CLIPS[i % CLIPS.length];
-  card.addEventListener('click', () => {
-    const cur = rig.dataset.clip;
-    const next = CLIPS[(CLIPS.indexOf(cur) + 1) % CLIPS.length];
-    playParts(rig, next);
-    card.querySelector('i').textContent = next;
+const ids = Object.keys(PARTS);
+function renderGrid(q = ''){
+  const ql = q.trim().toLowerCase();
+  const hits = ids.filter(id => !ql || name(id).toLowerCase().includes(ql) || id.startsWith(ql));
+  $('#count').textContent = hits.length + ' of ' + ids.length;
+  const show = hits.slice(0, 48);
+  $('#grid').innerHTML = show.map(id =>
+    `<div class="card" data-id="${id}"><div class="box"></div><b>${name(id)}</b><i>idle</i></div>`).join('');
+  document.querySelectorAll('#grid .card').forEach((card, i) => {
+    const id = card.dataset.id;
+    const rig = buildParts(id, PARTS[id], { width: 92, phase: (-(i * .9)).toFixed(2) + 's',
+      clip: CLIPS[i % CLIPS.length] });
+    card.querySelector('.box').appendChild(rig);
+    card.querySelector('i').textContent = CLIPS[i % CLIPS.length];
+    card.addEventListener('click', () => {
+      const cur = rig.dataset.clip;
+      const next = CLIPS[(CLIPS.indexOf(cur) + 1) % CLIPS.length];
+      playParts(rig, next);
+      card.querySelector('i').textContent = next;
+    });
+    card.addEventListener('dblclick', () => { heroId = id; mountHero(); applyAll(); });
   });
-  card.addEventListener('dblclick', () => { heroId = id; mountHero(); applyAll(); });
-});
+}
+$('#q').addEventListener('input', e => renderGrid(e.target.value));
+renderGrid();
 
 mountHero();
 applyAll();
