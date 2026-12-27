@@ -158,7 +158,7 @@ function renderGrid(q = ''){
   document.querySelectorAll('#grid .card').forEach((card, i) => {
     const id = card.dataset.id;
     const r = PARTS[id];
-    const w = Math.min(92, Math.round(92 * Math.min(1, r.h / r.w * 0.92)));
+    const w = Math.round(Math.min(92, 96 * r.w / r.h));
     const rig = buildParts(id, r, { width: w, phase: (-(i * .9)).toFixed(2) + 's',
       clip: CLIPS[i % CLIPS.length] });
     card.querySelector('.box').appendChild(rig);

@@ -25,6 +25,10 @@ export function buildParts(id, rig, opts = {}) {
 
   let legs = 0;
   rig.parts.forEach((p, i) => {
+    // Flash shape matrices can be mirrored, so a rect may arrive negative; flip
+    // it back into a positive box and mirror the bitmap instead.
+    if (p.w < 0) { p.x += p.w; p.w = -p.w; p.mx = true; }
+    if (p.h < 0) { p.y += p.h; p.h = -p.h; p.my = true; }
     const wrap = document.createElement('div');
     const r = role(p);
     wrap.className = 'pt r-' + r + (r === 'leg' ? ' leg' + (legs++ % 2) : '');
@@ -41,6 +45,7 @@ export function buildParts(id, rig, opts = {}) {
     img.src = 'art/parts/' + p.file;
     img.alt = '';
     img.draggable = false;
+    if (p.mx || p.my) img.style.transform = `scale(${p.mx ? -1 : 1},${p.my ? -1 : 1})`;
     wrap.appendChild(img);
     root.appendChild(wrap);
   });
