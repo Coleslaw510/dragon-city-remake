@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Dragon City — Authored pose reels</title>
+<style>
+:root{--cream:#fffdf3;--gold:#f0b429;--brown:#6d4f22;--brown2:#9b7b47}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;color:var(--brown);
+  font:600 15px/1.35 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  background:linear-gradient(#8ecbe9,#dceef9 55%,#f2f8fc)}
+.wrap{max-width:1040px;margin:0 auto;padding:14px 14px 30px}
+a.back{color:#4a7f9e;font:800 13px/1;text-decoration:none;margin-bottom:8px;display:inline-block}
+h1{font:800 21px/1.2;color:#4a7f9e;margin:0 0 4px}
+.sub{color:#7fa3b8;font-size:12px;margin-bottom:14px;max-width:780px}
+.panel{background:var(--cream);border:3px solid #eec26a;border-radius:20px;
+  box-shadow:0 10px 26px rgba(40,80,110,.18);padding:12px;margin-bottom:14px}
+.bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+button{appearance:none;border:2px solid #e6d3ac;border-radius:12px;
+  background:linear-gradient(#fffdf3,#f8edd9);color:#8a6636;
+  font:800 13px/1 -apple-system,sans-serif;padding:10px 12px;cursor:pointer}
+button.on{background:linear-gradient(#ffd968,#f0a92c);border-color:#d99a22;color:#fff;
+  text-shadow:0 1px 0 rgba(140,90,10,.45);box-shadow:0 2px 0 #cd901f}
+.stage{position:relative;height:320px;overflow:hidden;
+  background:radial-gradient(78% 70% at 50% 68%,#7fcf9b,#4f9c72 66%,#39785a)}
+.stage img.hab{position:absolute;left:50%;bottom:-18px;width:380px;transform:translateX(-50%);
+  filter:drop-shadow(0 14px 16px rgba(10,40,20,.35))}
+.stage .slot{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);
+  filter:drop-shadow(0 10px 10px rgba(20,50,40,.4))}
+.stage .label{position:absolute;left:12px;top:10px;font:800 13px/1;color:#fff;
+  background:rgba(30,70,50,.5);padding:5px 10px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.card{border:2px solid #eccf95;border-radius:14px;background:linear-gradient(#fffdf3,#fbf0dc);
+  padding:8px 6px;text-align:center;box-shadow:0 2px 5px rgba(120,80,20,.13);cursor:pointer}
+.card .box{height:104px;display:grid;place-items:center}
+.card b{display:block;font:800 10px/1.2;color:#5d4420;margin-top:4px}
+.card i{display:block;font:800 9px/1;color:#b08b4e;margin-top:2px}
+.reel{position:relative}
+.reel img{width:100%;height:100%;display:block}
+.tip{color:#7fa3b8;font-size:12px;margin-top:10px}
+.facts{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#8a6636}
+.facts b{font:800 12px/1;color:#5d4420}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← back to the island</a>
+  <h1>Authored pose reels</h1>
+  <div class="sub">These are not rigs. Each frame below is a whole dragon, composed from every
+    bitmap in its original Flash sprite at the position the artist put it — the same frames the
+    shipped game played, at the same 30 fps. Because a frame is never split, nothing can drift
+    apart. Reels that hold a single pose simply had no animation in the file.</div>
+
+  <div class="panel">
+    <div class="bar">
+      <button id="play" class="on">play</button>
+      <button data-speed="0.5">0.5×</button>
+      <button data-speed="1" class="on">1×</button>
+      <button data-speed="2">2×</button>
+      <span style="margin-left:6px;font-size:12px;color:#a8895a" id="note">—</span>
+    </div>
+    <div class="facts" style="margin-top:10px">
+      <span><b>frames</b> <span id="fFrames">—</span></span>
+      <span><b>ticks</b> <span id="fTicks">—</span></span>
+      <span><b>canvas</b> <span id="fSize">—</span></span>
+      <span><b>source</b> Flash pose timeline, 30 fps</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="stage">
+      <img class="hab" src="art/hab/0024_habitat_plant_c_1.webp" alt="">
+      <div class="slot" id="hero"></div>
+      <div class="label" id="heroLabel">—</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="grid" id="grid"></div>
+    <div class="tip">Tap a dragon to put it on the habitat. Everything here is the original
+      artwork playing its original timing.</div>
+  </div>
+</div>
+<script type="module">
+import { buildReel } from './reel.js';
+const $ = s => document.querySelector(s);
+const REELS = await fetch('art/frames/index.json').then(r => r.json());
+const ids = Object.keys(REELS);
+let heroId = ids[0], speed = 1, playing = true;
+
+function mountHero(){
+  const slot = $('#hero');
+  slot.innerHTML = '';
+  const r = REELS[heroId];
+  const el = buildReel(heroId, r, { height: 210, speed, phase: -0.3 });
+  slot.appendChild(el);
+  $('#heroLabel').textContent = r.name;
+  $('#fFrames').textContent = r.frames.length;
+  $('#fTicks').textContent = r.frames.reduce((n, f) => n + f.hold, 0);
+  $('#fSize').textContent = r.w + '×' + r.h;
+  $('#note').textContent = r.frames.length === 1
+    ? 'single pose in the file' : (r.frames.length + ' poses · ' +
+      (r.frames.reduce((n, f) => n + f.hold, 0) / 30).toFixed(1) + 's loop');
+  el.reel.setPaused(!playing);
+}
+function renderGrid(){
+  $('#grid').innerHTML = ids.map(id =>
+    `<div class="card" data-id="${id}"><div class="box"></div><b>${REELS[id].name}</b>
+     <i>${REELS[id].frames.length} pose${REELS[id].frames.length === 1 ? '' : 's'}</i></div>`).join('');
+  document.querySelectorAll('#grid .card').forEach((card, i) => {
+    const id = card.dataset.id, r = REELS[id];
+    const h = Math.min(96, 104 * r.h / r.w) * (r.w / r.h > 1.15 ? 1 : 0.82);
+    const el = buildReel(id, r, { height: Math.max(46, Math.min(96, h)), speed, phase: -(i * 0.7) });
+    card.querySelector('.box').appendChild(el);
+    card.addEventListener('click', () => { heroId = id; mountHero(); });
+  });
+}
+$('#play').addEventListener('click', e => {
+  playing = !playing;
+  e.target.classList.toggle('on', playing);
+  e.target.textContent = playing ? 'play' : 'paused';
+  document.querySelectorAll('#hero .reel').forEach(el => el.reel.setPaused(!playing));
+});
+document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
+  speed = +b.dataset.speed;
+  document.querySelectorAll('[data-speed]').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.reel').forEach(el => el.reel.setSpeed(speed));
+}));
+renderGrid();
+mountHero();
+</script>
+</body>
+</html>
